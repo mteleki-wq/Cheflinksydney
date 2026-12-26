@@ -24,6 +24,7 @@
   function message(role,text){const box=el('div','cg-message cg-'+role);const name=el('span','cg-speaker',role==='user'?'You':'ChefLink Guide');const p=el('p','',text);box.append(name,p);log.append(box);log.scrollTop=log.scrollHeight;return box;}
   function action(link){
     const a=el('a','cg-link',link.label);a.href=link.url;
+    if(['webchef','webrestaurant'].includes(link.key)){a.target='_blank';a.rel='noopener';a.dataset.wbAudience=link.key==='webchef'?'chef':'restaurant';a.dataset.wbPlacement='chatbot';}
     a.addEventListener('click',e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       const url=new URL(a.href,location.href);if(url.origin!=='https://cheflinksydney.com'&&url.origin!==location.origin)return;
@@ -42,7 +43,7 @@
     if(cards.children.length)box.append(cards);
     const links=el('div','cg-links');
     for(const l of (data.links||[]).slice(0,3)){
-      if(!l||typeof l.url!=='string'||!l.url.startsWith('https://cheflinksydney.com/'))continue;links.append(action(l));
+      if(!l||typeof l.url!=='string')continue;let u;try{u=new URL(l.url);}catch{continue;}const local=u.origin==='https://cheflinksydney.com';const web=u.origin==='https://webescapade.com'&&((l.key==='webchef'&&u.pathname==='/site-builder/for-chefs/')||(l.key==='webrestaurant'&&u.pathname==='/site-builder/for-restaurants/'));if(!local&&!web)continue;links.append(action(l));
     }
     if(links.children.length)box.append(links);
     if(data.notice||data.engine==='guide')box.append(el('small','cg-source',data.notice||'Basic site guidance.'));
