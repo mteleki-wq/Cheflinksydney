@@ -226,9 +226,20 @@
     toggle.addEventListener('change', () => { config.motion = toggle.checked; sync(); }); label.append(toggle, document.createTextNode('Motion on'));
     const button = el('button', 'cp-preview-button', 'Preview my portfolio'); button.type = 'button';
     button.addEventListener('click', () => { const chef = options.getChef(); chef.presentation = { ...config, captions: chef.theme?.presentation?.captions || config.captions }; preview(chef, chef.presentation, button); });
-    controls.append(label, button); root.append(controls, el('p', 'cp-help', 'Motion automatically respects each visitor’s reduced-motion setting.'));
+    controls.append(label, button);
+    if(options.getExample){
+      const example=el('button','cp-example-button','Try with sample photos');example.type='button';
+      const status=el('p','cp-example-status');status.setAttribute('role','status');
+      example.addEventListener('click',async()=>{
+        example.disabled=true;status.textContent='Loading sample photographs…';
+        try{const sample=await options.getExample();status.textContent='Sample photos are for preview only. Your own photos and style stay unchanged.';preview(sample,{...config},example);}
+        catch(e){status.textContent=e.message||'The sample could not load. Please try again.';}
+        finally{example.disabled=false;}
+      });controls.append(example,status);
+    }
+    root.append(controls, el('p', 'cp-help', 'Motion automatically respects each visitor’s reduced-motion setting.'));
     sync(); return { get: () => settings(config), set: value => { config = settings(value); toggle.checked = config.motion; sync(); } };
   }
-  window.ChefPortfolio = { settings, items, render, mount, stop, intro, stopIntro };
+  window.ChefPortfolio = { settings, items, render, mount, preview, stop, intro, stopIntro };
 })();
 

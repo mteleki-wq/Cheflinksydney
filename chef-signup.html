@@ -158,7 +158,9 @@ textarea{ resize:vertical; min-height:100px; }
 .done-tick{ width:90px; height:90px; border-radius:50%; background:var(--gold); color:#fff; font-size:44px; display:flex; align-items:center; justify-content:center; margin:0 auto 22px; }
 </style>
 <link rel="stylesheet" href="portfolio-presentation.css?v=20261226c">
-<script src="portfolio-presentation.js?v=20261226c"></script>
+<script src="portfolio-presentation.js?v=20261226d"></script>
+<link rel="stylesheet" href="chef-welcome.css?v=20261226a">
+<script src="chef-welcome.js?v=20261226a"></script>
 </head>
 <body>
 
@@ -167,7 +169,7 @@ textarea{ resize:vertical; min-height:100px; }
   <a href="index.html" style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-soft);text-decoration:none;border:1px solid rgba(201,166,89,.45);padding:8px 16px;border-radius:999px;white-space:nowrap">← Back to ChefLink</a>
 </nav>
 
-<main class="wrap">
+<main class="wrap cl-signup-wrap">
   <div class="center">
     <p class="eyebrow">Chef Portal</p>
     <h1>Join ChefLink Sydney</h1>
@@ -183,6 +185,7 @@ textarea{ resize:vertical; min-height:100px; }
     <div class="step" data-step="3"><div class="dot">3</div><div class="lbl">Check &amp;<br>Publish</div></div>
   </div>
 
+  <div class="cl-setup-shell"><div class="cl-setup-content">
   <!-- ============ STEP 1 — RESUME ============ -->
   <section class="panel show" id="panel1">
     <div class="card">
@@ -292,6 +295,16 @@ textarea{ resize:vertical; min-height:100px; }
       <a href="https://cheflinksydney.com" style="color:var(--gold)">Visit ChefLink Sydney →</a>
     </div>
   </section>
+  </div>
+  <aside class="cl-setup-guide" id="chef-setup-guide" aria-label="Portfolio setup suggestions">
+    <details open><summary>Your portfolio checklist<output id="chef-check-count">0 of 6</output></summary>
+      <progress id="chef-check-progress" value="0" max="6" aria-label="Suggested portfolio details added"></progress>
+      <ul class="cl-checklist"></ul>
+    </details>
+    <p id="chef-check-next" class="cl-guide-note">Add the details that suit you. These suggestions do not change what is required to submit.</p>
+    <button type="button" class="cl-guide-preview" id="chef-setup-preview">Preview my portfolio ↗</button>
+    <p class="cl-guide-note">Preview at any step. Your profile appears publicly after approval.</p>
+  </aside></div>
 </main>
 
 <script>
@@ -330,6 +343,7 @@ function goStep(n){
   });
   $$('#stepBar .step-line').forEach((l, i) => l.classList.toggle('done', typeof n === 'number' && i + 1 < n));
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.chefSetupGuide?.refresh();
 }
 $('#back2').addEventListener('click', () => goStep(1));
 $('#next2').addEventListener('click', () => goStep(3));
@@ -920,16 +934,26 @@ function runExtraction(text){
   setTimeout(() => goStep(2), 1200);
 }
 
-const signupPresentation = ChefPortfolio.mount(document.getElementById('signup-presentation'), {
-  getChef: () => ({
+function signupChefPreview(){ return {
     name: [$('#firstName').value, $('#surname').value].filter(Boolean).join(' '),
     hero_url: imageStore.dish1?.dataUrl || '',
     photo_url: imageStore.profile?.dataUrl || '',
     title: $('#role').value.trim(),
     gallery_urls: IMAGE_SLOTS.filter(s => s.dish).map(s => imageStore[s.key]?.dataUrl).filter(Boolean),
     dishes: IMAGE_SLOTS.filter(s => s.dish && imageStore[s.key]).map(s => ({ img: imageStore[s.key].dataUrl, name: $('#name_' + s.key)?.value.trim() || '' }))
-  })
+  }; }
+const signupPresentation = ChefPortfolio.mount(document.getElementById('signup-presentation'), {
+  getChef: signupChefPreview,
+  getExample: () => ChefWelcome.sampleChef()
 });
+window.chefSetupGuide = ChefWelcome.initSignup({url:CONFIG.SUPABASE_URL,key:CONFIG.SUPABASE_ANON_KEY,goStep,getChef:signupChefPreview,presentation:signupPresentation,getState:()=>({
+  portrait:!!imageStore.profile,
+  cover:!!imageStore.dish1,
+  intro:!!($('#summary').value.trim()||$('#bio').value.trim()),
+  dishes:IMAGE_SLOTS.some(s=>s.dish&&imageStore[s.key]&&$('#name_'+s.key)?.value.trim()),
+  experience:$('#years').value!==''||!!$('#certs').value.trim()||!!$('#restaurants').value.trim()||$('#flagGraduate').checked,
+  availability:!!$('#availability').value.trim()&&chipValues('#workChips').length>0
+})});
 
 /* ================================================================
    PUBLISH — insert one row into the ChefLink Supabase table with
@@ -1075,5 +1099,6 @@ $('#btnPublish').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+
 
 
