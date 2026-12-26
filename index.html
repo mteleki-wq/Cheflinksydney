@@ -256,8 +256,8 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<link rel="stylesheet" href="portfolio-presentation.css?v=20261226a">
-<script src="portfolio-presentation.js?v=20261226b"></script>
+<link rel="stylesheet" href="portfolio-presentation.css?v=20261226c">
+<script src="portfolio-presentation.js?v=20261226c"></script>
 </head>
 <body>
 
@@ -449,13 +449,13 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
 <div id="page-portfolio" style="display:none">
   <button id="pf-edit-fab" onclick="openChefAccess(currentPortfolioId)" title="Edit this profile" aria-label="Edit this profile"
     style="position:fixed;left:20px;bottom:20px;z-index:900;width:52px;height:52px;border-radius:50%;border:none;background:#1A1A1A;color:#C9A84C;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center">✎</button>
-  <div class="pf-hero">
-    <img id="pf-hero" src="" alt="">
+  <div class="pf-hero cp-cover">
+    <img id="pf-hero" class="cp-cover-image" src="" alt="">
     <div class="pf-hero-content">
       <button onclick="showPage('directory')" style="position:absolute;top:16px;left:20px;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:2px;font-size:12px;cursor:pointer;font-family:'Jost',sans-serif;z-index:2">← Back</button>
       <div class="pf-hero-inner">
-        <img id="pf-photo" src="" alt="" style="width:88px;height:88px;border-radius:50%;border:4px solid #C9A84C;object-fit:cover;flex-shrink:0;background:#E8E2D6;box-shadow:0 6px 20px rgba(0,0,0,.35)">
-        <div>
+        <img id="pf-photo" class="cp-cover-portrait" src="" alt="" style="width:88px;height:88px;border-radius:50%;border:4px solid #C9A84C;object-fit:cover;flex-shrink:0;background:#E8E2D6;box-shadow:0 6px 20px rgba(0,0,0,.35)">
+        <div class="cp-cover-details">
           <div id="pf-cuisines" style="margin-bottom:6px"></div>
           <h1 id="pf-name" style="font-family:'Playfair Display',serif;font-size:clamp(28px,4.4vw,46px);color:#fff;margin-bottom:4px;line-height:1.05"></h1>
           <p id="pf-title-el" style="font-size:14px;color:rgba(255,255,255,.7);font-weight:300"></p>
@@ -1902,6 +1902,7 @@ const PAGES = ['home','directory','portfolio','upload','inquiry','terms','admin'
 
 function showPage(p) {
   if (p !== 'portfolio') ChefPortfolio.stop(document.getElementById('pf-gallery'));
+  if (p !== 'portfolio') ChefPortfolio.stopIntro(document.querySelector('#page-portfolio .cp-cover'));
   PAGES.forEach(id => {
     const el = document.getElementById('page-'+id);
     if (el) el.style.display = id === p ? 'block' : 'none';
@@ -2253,6 +2254,7 @@ async function openPortfolio(id) {
   document.getElementById('pf-gallery-section').style.display = shots.length ? '' : 'none';
   document.querySelector('#pf-gallery-section .pf-section-title').textContent = 'From My Kitchen';
   showPage('portfolio');
+  ChefPortfolio.intro(document.querySelector('#page-portfolio .cp-cover'), presentation);
   ChefPortfolio.render(document.getElementById('pf-gallery'), shots, presentation, i => {
     const photos = shots.filter(s => s.src);
     const index = photos.indexOf(shots[i]);
@@ -2649,7 +2651,7 @@ function mountEditPresentation(chef) {
           gallery.push(image.src); captions.push({ index: gallery.length - 1, caption: document.getElementById('edit-g'+i+'-caption').value.trim().slice(0,500) });
         }
       }
-      return { name: document.getElementById('edit-name').value, hero_url: document.getElementById('edit-hero-prev').getAttribute('src') || '',
+      return { name: document.getElementById('edit-name').value, title: document.getElementById('edit-title').value, photo_url: document.getElementById('edit-photo-prev').getAttribute('src') || '', hero_url: document.getElementById('edit-hero-prev').getAttribute('src') || '',
         gallery_urls: gallery, dishes: editExisting.dishes.filter(d => !editExisting.originalGallery.includes(d.img)),
         theme: { presentation: { ...editPresentation.get(), captions } } };
     }
@@ -4171,4 +4173,5 @@ loadPresentation();
 </footer>
 </body>
 </html>
+
 

@@ -8,11 +8,20 @@
     story: ["Chef’s Story", 'Alternating photographs and dish captions.']
   };
   const cleanups = new WeakMap();
+  const coverCleanups = new WeakMap();
+  const coverStyles = {
+    'soft-zoom': ['Soft Zoom', 'A cinematic fade with a gentle zoom.'],
+    'side-reveal': ['Side Reveal', 'Unveil your cover from the left or right.'],
+    'gentle-rise': ['Gentle Rise', 'A soft fade as the photograph rises.'],
+    'still': ['Still Image', 'A beautiful cover without movement.']
+  };
   function settings(value) {
     if (typeof value === 'string') { try { value = JSON.parse(value); } catch (_) { value = {}; } }
     value = value && typeof value === 'object' ? value : {};
     return { layout: Object.hasOwn(styles, value.layout) ? value.layout : 'magazine', motion: value.motion !== false,
-      captions: Array.isArray(value.captions) ? value.captions : [] };
+      captions: Array.isArray(value.captions) ? value.captions : [],
+      cover: Object.hasOwn(coverStyles, value.cover) ? value.cover : 'soft-zoom',
+      coverDirection: value.coverDirection === 'right' ? 'right' : 'left' };
   }
   function safeSrc(src) {
     return typeof src === 'string' && (/^https?:\/\//i.test(src) || /^data:image\/(jpeg|png|webp|gif|svg\+xml);/i.test(src) || /^blob:/i.test(src)) ? src : '';
@@ -40,6 +49,56 @@
     return shots;
   }
   function stop(root) { cleanups.get(root)?.(); cleanups.delete(root); }
+  function stopIntro(root) { coverCleanups.get(root)?.(); coverCleanups.delete(root); }
+  function intro(root, value) {
+    if (!root) return;
+    stopIntro(root);
+    const config = settings(value), reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const image = root.querySelector('.cp-cover-image');
+    const portrait = root.querySelector('.cp-cover-portrait');
+    const details = root.querySelector('.cp-cover-details');
+    const animations = [];
+    let disposed = false, started = false, fallback;
+    const enabled = () => config.motion && config.cover !== 'still' && !reduced.matches;
+    function cancel() { animations.forEach(a => a.cancel()); }
+    function play(node, frames, duration, delay = 0) {
+      if (!node?.animate) return;
+      animations.push(node.animate(frames, { duration, delay, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }));
+    }
+    function start() {
+      if (disposed || started || !root.isConnected) return;
+      started = true; clearTimeout(fallback);
+      if (!enabled()) return;
+      const hasCover = image && image.getAttribute('src') && image.naturalWidth > 0;
+      if (hasCover) {
+        let from = { opacity: 0, transform: 'scale(1.12)' };
+        let to = { opacity: 1, transform: 'scale(1)' };
+        if (config.cover === 'side-reveal') {
+          const right = config.coverDirection === 'right';
+          from = { opacity: .5, clipPath: right ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', transform: 'scale(1.045) translateX(' + (right ? '18px' : '-18px') + ')' };
+          to = { opacity: 1, clipPath: 'inset(0 0 0 0)', transform: 'scale(1)' };
+        } else if (config.cover === 'gentle-rise') {
+          from = { opacity: 0, transform: 'translateY(26px) scale(1.05)' };
+        }
+        play(image, [from, to], 1150);
+      }
+      play(portrait, [{ opacity: 0, transform: 'translateY(16px) scale(.94)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }], 700, hasCover ? 240 : 0);
+      play(details, [{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'translateY(0)' }], 750, hasCover ? 340 : 80);
+    }
+    function preferenceChanged() { if (reduced.matches) { clearTimeout(fallback); cancel(); } }
+    reduced.addEventListener('change', preferenceChanged);
+    if (enabled() && image?.getAttribute('src') && !image.complete) {
+      image.addEventListener('load', start, { once: true });
+      image.addEventListener('error', start, { once: true });
+      // Never leave visitors waiting for a large cover download.
+      fallback = setTimeout(start, 1600);
+    } else { start(); }
+    coverCleanups.set(root, () => {
+      disposed = true; clearTimeout(fallback); cancel();
+      image?.removeEventListener('load', start); image?.removeEventListener('error', start);
+      reduced.removeEventListener('change', preferenceChanged);
+    });
+  }
   function animate(root, config) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let observer, frame = 0;
@@ -98,15 +157,25 @@
   function preview(chef, value, returnFocus) {
     const dialog = el('dialog', 'cp-preview'); dialog.setAttribute('aria-label', 'Your portfolio preview');
     const bar = el('div', 'cp-preview-bar'); bar.append(el('strong', '', 'Portfolio preview'));
-    const close = el('button', 'cp-close', 'Close preview'); close.type = 'button'; bar.append(close); dialog.append(bar);
-    const hero = el('div', 'cp-preview-hero');
-    if (safeSrc(chef.hero_url)) { const img = el('img'); img.src = safeSrc(chef.hero_url); img.alt = ''; hero.append(img); }
-    hero.append(el('h2', '', chef.name || 'Your chef portfolio')); dialog.append(hero);
+    const actions = el('div', 'cp-preview-actions');
+    const replay = el('button', 'cp-replay', 'Replay introduction'); replay.type = 'button';
+    const close = el('button', 'cp-close', 'Close preview'); close.type = 'button'; actions.append(replay, close); bar.append(actions); dialog.append(bar);
+    const hero = el('div', 'cp-preview-hero cp-cover');
+    if (safeSrc(chef.hero_url)) { const img = el('img', 'cp-cover-image'); img.src = safeSrc(chef.hero_url); img.alt = ''; hero.append(img); }
+    const identity = el('div', 'cp-preview-identity');
+    if (safeSrc(chef.photo_url)) { const portrait = el('img', 'cp-cover-portrait'); portrait.src = safeSrc(chef.photo_url); portrait.alt = chef.name || 'Chef portrait'; identity.append(portrait); }
+    const details = el('div', 'cp-cover-details'); details.append(el('h2', '', chef.name || 'Your chef portfolio'));
+    if (chef.title) details.append(el('p', '', chef.title));
+    identity.append(details); hero.append(identity); dialog.append(hero);
+    const config = settings(value);
+    replay.disabled = !config.motion || config.cover === 'still' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    replay.addEventListener('click', () => { dialog.scrollTop = 0; intro(hero, config); });
     const hint = el('p', 'cp-preview-hint', styles[settings(value).layout][0] + ' · Scroll to explore your photos'); dialog.append(hint);
     const gallery = el('div'); dialog.append(gallery); document.body.append(dialog);
     let previous = document.body.style.overflow;
-    dialog.addEventListener('close', () => { stop(gallery); dialog.remove(); document.body.style.overflow = previous; returnFocus?.focus(); }, { once: true });
+    dialog.addEventListener('close', () => { stop(gallery); stopIntro(hero); dialog.remove(); document.body.style.overflow = previous; returnFocus?.focus(); }, { once: true });
     close.addEventListener('click', () => dialog.close()); dialog.showModal(); document.body.style.overflow = 'hidden';
+    intro(hero, config);
     render(gallery, items(chef), value, i => {
       const shot = items(chef)[i]; if (!shot?.src) return;
       const full = el('dialog', 'cp-full'); full.setAttribute('aria-label', shot.name || 'Portfolio photograph');
@@ -120,7 +189,15 @@
     root.append(el('p', 'cp-help', 'Same photos, your own presentation. Tap a style, then preview your portfolio.'));
     const choices = el('div', 'cp-choices'); choices.setAttribute('role', 'group'); choices.setAttribute('aria-label', 'Portfolio style');
     const buttons = [];
-    function sync() { buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layout === config.layout))); options.onChange?.(config); }
+    let coverButtons = [], directionWrap, direction, motionNote;
+    function sync() {
+      root.dataset.motion = String(config.motion);
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.layout === config.layout)));
+      coverButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cover === config.cover)));
+      if (directionWrap) { directionWrap.hidden = config.cover !== 'side-reveal'; direction.value = config.coverDirection; }
+      if (motionNote) motionNote.hidden = config.motion;
+      options.onChange?.(config);
+    }
     Object.entries(styles).forEach(([key, [name, description]]) => {
       const button = el('button', 'cp-choice'); button.type = 'button'; button.dataset.layout = key;
       const sample = el('span', 'cp-sample cp-sample-' + key); sample.setAttribute('aria-hidden', 'true');
@@ -129,6 +206,22 @@
       button.addEventListener('click', () => { config.layout = key; sync(); }); choices.append(button); buttons.push(button);
     });
     root.append(choices);
+    const coverSection = el('section', 'cp-cover-options');
+    coverSection.append(el('h3', '', 'Cover image animation'), el('p', 'cp-help', 'Make a memorable first impression. Your name and portrait follow the photograph into view.'));
+    const covers = el('div', 'cp-choices cp-cover-choices'); covers.setAttribute('role', 'group'); covers.setAttribute('aria-label', 'Cover image animation');
+    Object.entries(coverStyles).forEach(([key, [name, description]]) => {
+      const button = el('button', 'cp-choice cp-cover-choice'); button.type = 'button'; button.dataset.cover = key;
+      const sample = el('span', 'cp-cover-sample cp-cover-sample-' + key); sample.setAttribute('aria-hidden', 'true'); sample.append(el('i'));
+      button.append(sample, el('strong', '', name), el('span', 'cp-help', description));
+      button.addEventListener('click', () => { config.cover = key; sync(); }); covers.append(button); coverButtons.push(button);
+    });
+    coverSection.append(covers);
+    directionWrap = el('label', 'cp-cover-direction'); directionWrap.append(el('span', '', 'Reveal from'));
+    direction = el('select'); direction.setAttribute('aria-label', 'Cover reveal direction');
+    ['left', 'right'].forEach(value => { const option = el('option', '', value === 'left' ? 'Left' : 'Right'); option.value = value; direction.append(option); });
+    direction.addEventListener('change', () => { config.coverDirection = direction.value; sync(); }); directionWrap.append(direction); coverSection.append(directionWrap);
+    motionNote = el('p', 'cp-help cp-motion-note', 'Motion is off. Your choices are saved, and the cover will remain still.'); coverSection.append(motionNote);
+    root.append(coverSection);
     const controls = el('div', 'cp-controls'); const label = el('label', 'cp-motion'); const toggle = el('input'); toggle.type = 'checkbox'; toggle.checked = config.motion;
     toggle.addEventListener('change', () => { config.motion = toggle.checked; sync(); }); label.append(toggle, document.createTextNode('Motion on'));
     const button = el('button', 'cp-preview-button', 'Preview my portfolio'); button.type = 'button';
@@ -136,5 +229,6 @@
     controls.append(label, button); root.append(controls, el('p', 'cp-help', 'Motion automatically respects each visitor’s reduced-motion setting.'));
     sync(); return { get: () => settings(config), set: value => { config = settings(value); toggle.checked = config.motion; sync(); } };
   }
-  window.ChefPortfolio = { settings, items, render, mount, stop };
+  window.ChefPortfolio = { settings, items, render, mount, stop, intro, stopIntro };
 })();
+

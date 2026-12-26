@@ -157,8 +157,8 @@ textarea{ resize:vertical; min-height:100px; }
 /* ============ DONE SCREEN ============ */
 .done-tick{ width:90px; height:90px; border-radius:50%; background:var(--gold); color:#fff; font-size:44px; display:flex; align-items:center; justify-content:center; margin:0 auto 22px; }
 </style>
-<link rel="stylesheet" href="portfolio-presentation.css?v=20261226a">
-<script src="portfolio-presentation.js?v=20261226b"></script>
+<link rel="stylesheet" href="portfolio-presentation.css?v=20261226c">
+<script src="portfolio-presentation.js?v=20261226c"></script>
 </head>
 <body>
 
@@ -924,6 +924,8 @@ const signupPresentation = ChefPortfolio.mount(document.getElementById('signup-p
   getChef: () => ({
     name: [$('#firstName').value, $('#surname').value].filter(Boolean).join(' '),
     hero_url: imageStore.dish1?.dataUrl || '',
+    photo_url: imageStore.profile?.dataUrl || '',
+    title: $('#role').value.trim(),
     gallery_urls: IMAGE_SLOTS.filter(s => s.dish).map(s => imageStore[s.key]?.dataUrl).filter(Boolean),
     dishes: IMAGE_SLOTS.filter(s => s.dish && imageStore[s.key]).map(s => ({ img: imageStore[s.key].dataUrl, name: $('#name_' + s.key)?.value.trim() || '' }))
   })
@@ -1073,4 +1075,5 @@ $('#btnPublish').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+
 
