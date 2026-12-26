@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="chef-discovery.css?v=20261226a">
+<script src="chef-discovery.js?v=20261226a"></script>
 <title>ChefLink Sydney — Professional Chef Portfolio &amp; Venue Connection Platform</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxQzFDMUMiLz4KICA8dGV4dCB4PSI3IiB5PSI0NyIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjM4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjQzlBODRDIiBsZXR0ZXItc3BhY2luZz0iLTIiPkNMPC90ZXh0PgogIDxyZWN0IHg9IjciIHk9IjUxIiB3aWR0aD0iNTAiIGhlaWdodD0iMi41IiByeD0iMS4yIiBmaWxsPSIjQzlBODRDIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+">
 <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxQzFDMUMiLz4KICA8dGV4dCB4PSI3IiB5PSI0NyIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjM4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjQzlBODRDIiBsZXR0ZXItc3BhY2luZz0iLTIiPkNMPC90ZXh0PgogIDxyZWN0IHg9IjciIHk9IjUxIiB3aWR0aD0iNTAiIGhlaWdodD0iMi41IiByeD0iMS4yIiBmaWxsPSIjQzlBODRDIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+">
@@ -425,20 +427,27 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
     <h1 style="font-family:'Playfair Display',serif;font-size:clamp(22px,4vw,32px);color:#fff;margin-bottom:2px">Find Your Chef</h1>
     <p id="dir-count" style="color:rgba(255,255,255,.4);font-size:12px;font-weight:300"></p>
   </div>
-  <div class="dir-filters">
-    <input class="inp" type="text" id="dir-search" placeholder="Search name or cuisine..." style="flex:1;min-width:140px" oninput="renderDirectory()">
-    <select class="inp" id="dir-cuisine" style="min-width:130px" onchange="renderDirectory()">
+  <div class="cl-filters" role="search" aria-label="Search chef profiles">
+    <label class="cl-filter-search" for="dir-search">Search chefs<input class="inp" type="search" id="dir-search" placeholder="Name, cuisine, venue or keyword…" oninput="renderDirectory()"></label>
+    <label for="dir-cuisine">Cuisine<select class="inp" id="dir-cuisine" onchange="renderDirectory()">
       <option value="">All Cuisines</option>
       <option>French</option><option>Japanese</option><option>Italian</option>
       <option>Modern Australian</option><option>Pastry</option><option>Asian</option>
       <option>Catering</option><option>Fine Dining</option><option>Seafood</option>
-    </select>
-    <select class="inp" id="dir-avail" style="min-width:120px" onchange="renderDirectory()">
+    </select></label>
+    <label for="dir-location">Location<select class="inp" id="dir-location" onchange="renderDirectory()"><option value="">All locations</option></select></label>
+    <label for="dir-role">Chef role<select class="inp" id="dir-role" onchange="renderDirectory()"><option value="">All chef roles</option></select></label>
+    <label for="dir-work">Work type<select class="inp" id="dir-work" onchange="renderDirectory()"><option value="">Any work type</option></select></label>
+    <label for="dir-avail">Availability<select class="inp" id="dir-avail" onchange="renderDirectory()">
       <option value="">Any Availability</option>
       <option>Weekdays</option><option>Weekends</option><option>Immediate</option><option>Flexible</option>
-    </select>
-    <button class="btn btn-outline" id="dir-grad-btn" style="font-size:11px;padding:7px 12px;white-space:nowrap" onclick="toggleGradFilter()">🎓 Graduates</button>
-    <button class="btn btn-outline" style="font-size:11px;padding:7px 12px;white-space:nowrap" onclick="clearDirFilters()">Clear</button>
+    </select></label>
+    <div class="cl-filter-actions">
+      <button class="btn btn-outline" id="dir-grad-btn" aria-pressed="false" onclick="toggleGradFilter()">🎓 Graduates</button>
+      <button class="btn btn-outline" id="dir-saved-btn" aria-pressed="false" onclick="ChefDiscovery.toggleShortlist()">♡ Shortlist (0)</button>
+      <button class="btn btn-outline" onclick="clearDirFilters()">Clear filters</button>
+    </div>
+    <p class="cl-hint" id="cl-shortlist-hint">Your shortlist stays in this browser. No restaurant account needed.</p>
   </div>
   <div class="section" style="padding-top:24px">
     <div class="grid" id="dir-grid"></div>
@@ -475,8 +484,11 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
       <div class="sidebar-card">
         <h3 style="font-family:'Playfair Display',serif;font-size:15px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #E8E2D6">Availability</h3>
         <div id="pf-sidebar"></div>
-        <button class="btn btn-dark" style="width:100%;margin-top:14px;padding:11px 0;font-size:13px" onclick="showPage('inquiry')">Send Inquiry</button>
-        <p style="font-size:11px;color:#8A8580;text-align:center;margin-top:8px">Usually responds within 24 hours</p>
+        <button class="btn btn-dark" style="width:100%;margin-top:14px;padding:11px 0;font-size:13px" onclick="ChefDiscovery.openInquiry(currentPortfolioId)">Enquire with this chef</button>
+        <p style="font-size:11px;color:#756e61;text-align:center;margin-top:8px">Contact the chef directly to discuss availability.</p>
+        <div class="cl-share-actions"><button class="btn btn-outline" onclick="ChefDiscovery.share()">Share portfolio ↗</button><span id="pf-save"></span></div>
+        <p id="pf-share-status" role="status" class="cl-muted"></p>
+        <input id="pf-share-link" class="inp" aria-label="Portfolio link to copy" readonly hidden>
       </div>
       <div style="background:#fff;border:1px solid #E8E2D6;border-radius:2px;padding:14px;margin-top:12px">
         <h4 style="font-size:11px;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;color:#8A8580">Cuisine Specialties</h4>
@@ -709,41 +721,49 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
 <div id="page-inquiry" style="display:none">
   <div style="max-width:580px;margin:0 auto;padding:40px 24px">
     <p style="letter-spacing:3px;text-transform:uppercase;font-size:10px;color:#C9A84C;margin-bottom:6px;font-weight:500">Restaurant Portal</p>
-    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,36px);margin-bottom:6px">Find a Chef</h1>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,36px);margin-bottom:6px">Connect with a Chef</h1>
     <p style="font-size:13px;color:#8A8580;margin-bottom:24px;font-weight:300">Browse and connect directly with Sydney chefs. All arrangements are made independently between you and the chef.</p>
     <div id="inq-success" style="display:none;text-align:center;padding:40px 0">
       <div style="font-size:44px;margin-bottom:12px">📩</div>
-      <h2 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px">Inquiry Sent!</h2>
-      <p style="font-size:13px;color:#8A8580">We'll match you with suitable chefs within 24 hours.</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px">Enquiry submitted</h2>
+      <p id="i-success-text" style="font-size:13px;color:#756e61"></p>
+      <p id="i-reference"></p>
+      <button class="btn btn-outline" style="margin-top:20px" onclick="showPage('directory')">Back to chef profiles</button>
     </div>
-    <div id="inq-form">
+    <form id="inq-form" onsubmit="ChefDiscovery.submit(event)">
+      <label for="i-chef" class="label">Chef to contact *</label>
+      <select class="inp" id="i-chef" required onchange="ChefDiscovery.syncRecipient()" style="margin-bottom:12px"><option value="">Choose a chef from the directory</option></select>
+      <p id="i-recipient">Select the chef you would like to contact.</p>
       <div class="form-row" style="margin-bottom:10px">
-        <div><label class="label">Business Name *</label><input class="inp" id="i-biz"></div>
-        <div><label class="label">Contact Person</label><input class="inp" id="i-contact"></div>
+        <div><label for="i-biz" class="label">Business Name *</label><input class="inp" id="i-biz" required maxlength="120" autocomplete="organization"></div>
+        <div><label for="i-contact" class="label">Contact Person</label><input class="inp" id="i-contact" maxlength="120" autocomplete="name"></div>
       </div>
       <div class="form-row" style="margin-bottom:10px">
-        <div><label class="label">Email *</label><input class="inp" type="email" id="i-email"></div>
-        <div><label class="label">Phone</label><input class="inp" id="i-phone"></div>
+        <div><label for="i-email" class="label">Email *</label><input class="inp" type="email" id="i-email" required maxlength="254" autocomplete="email"></div>
+        <div><label for="i-phone" class="label">Phone</label><input class="inp" type="tel" id="i-phone" maxlength="40" autocomplete="tel"></div>
       </div>
       <div class="form-row" style="margin-bottom:10px">
-        <div><label class="label">Date Needed</label><input class="inp" type="date" id="i-date"></div>
-        <div><label class="label">Time</label><input class="inp" id="i-time" placeholder="e.g. 6pm–11pm"></div>
+        <div><label for="i-date" class="label">Date Needed</label><input class="inp" type="date" id="i-date"></div>
+        <div><label for="i-time" class="label">Time</label><input class="inp" id="i-time" maxlength="100" placeholder="e.g. 6pm–11pm"></div>
       </div>
       <div class="form-row" style="margin-bottom:10px">
-        <div><label class="label">Cuisine Required</label>
-          <select class="inp" id="i-cuisine"><option>French</option><option>Japanese</option><option>Italian</option><option>Modern Australian</option><option>Pastry</option><option>Catering</option></select>
+        <div><label for="i-cuisine" class="label">Cuisine Required</label>
+          <select class="inp" id="i-cuisine"><option value="">Discuss with chef</option><option>French</option><option>Japanese</option><option>Italian</option><option>Modern Australian</option><option>Pastry</option><option>Catering</option></select>
         </div>
-        <div><label class="label">Work Type</label>
-          <select class="inp" id="i-work"><option>Casual</option><option>Events</option><option>Contract</option><option>Part-Time</option></select>
+        <div><label for="i-work" class="label">Work Type</label>
+          <select class="inp" id="i-work"><option>Casual</option><option>Events</option><option>Contract</option><option>Part-Time</option><option>Full-Time</option></select>
         </div>
       </div>
-      <div style="margin-bottom:10px"><label class="label">Notes</label><textarea class="inp" id="i-notes" rows="3" style="resize:vertical" placeholder="Describe the event, covers, requirements..."></textarea></div>
+      <div style="margin-bottom:10px"><label for="i-notes" class="label">Message *</label><textarea class="inp" id="i-notes" rows="4" required maxlength="3000" style="resize:vertical" placeholder="Tell the chef about your venue, covers, shift and requirements…"></textarea></div>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px">
         <input type="checkbox" id="i-urgent" style="width:15px;height:15px">
         <label for="i-urgent" style="font-size:13px;cursor:pointer">Urgent request (within 48 hours)</label>
       </div>
-      <button class="btn btn-dark" onclick="submitInquiry()" style="width:100%;padding:12px 0;font-size:13px">Send Inquiry</button>
-    </div>
+      <label style="display:flex;gap:9px;font-size:12px;line-height:1.6"><input id="i-consent" type="checkbox" required style="margin-top:4px;flex-shrink:0">I agree to share my message and contact details with the selected chef. ChefLink keeps a private enquiry record for delivery and support.</label>
+      <div class="cl-honeypot" aria-hidden="true"><label for="i-website">Leave this blank</label><input id="i-website" tabindex="-1" autocomplete="off"></div>
+      <p id="i-error" class="cl-error" role="alert" tabindex="-1"></p>
+      <button id="i-submit" type="submit" class="btn btn-dark" style="width:100%;padding:12px 0;font-size:13px">Send enquiry</button>
+    </form>
   </div>
 </div>
 
@@ -843,6 +863,7 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
         <div class="admin-logo-a"><div>ChefLink</div><div>Admin Panel</div></div>
         <div class="admin-tab active" id="at-chefs" onclick="adminTab('chefs')">All Chefs</div>
         <div class="admin-tab" id="at-dashboard" onclick="adminTab('dashboard')">📊 Dashboard</div>
+        <div class="admin-tab" id="at-enquiries" onclick="adminTab('enquiries')">✉ Enquiries</div>
         <div class="admin-tab" id="at-pending" onclick="adminTab('pending')">Pending <span id="pending-count"></span></div>
         <div class="admin-tab" id="at-export" onclick="adminTab('export')">Export Data</div>
         <div class="admin-tab" id="at-hero" onclick="adminTab('hero')">🖼 Homepage</div>
@@ -851,6 +872,7 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
         <div class="admin-tab" onclick="lockAdmin()" style="margin-top:16px;color:rgba(255,255,255,.3)">🔒 Lock &amp; Exit</div>
       </div>
       <div class="admin-main">
+        <div id="admin-enquiries" style="display:none"><h2>Venue enquiries</h2><p class="cl-muted" style="margin:10px 0">Latest 100 enquiries. “Email accepted” means the email provider accepted the message; it does not confirm that the chef has read it.</p><button class="btn btn-outline" onclick="ChefDiscovery.adminEnquiries()">Refresh enquiries</button><div id="admin-enquiry-list"></div></div>
         <div id="admin-dashboard" style="display:none">
           <style>
             .dash-card{background:#fff;border:1px solid #E8E2D6;border-radius:6px;padding:14px 16px;text-align:center}
@@ -1900,7 +1922,10 @@ function showToast(msg, dur) {
 ═══════════════════════════════════════════════ */
 const PAGES = ['home','directory','portfolio','upload','inquiry','terms','admin'];
 
-function showPage(p) {
+function showPage(p, options = {}) {
+  if (p === 'inquiry' && !options.prepared) return ChefDiscovery.openInquiry();
+  const routes = {home:'',directory:'#find-chefs',terms:'#terms',admin:'#admin-cheflink',upload:'#create-profile',inquiry:'#enquiry'};
+  if (p !== 'portfolio' && Object.hasOwn(routes,p)) history.replaceState(null,'',location.pathname+location.search+routes[p]);
   if (p !== 'portfolio') ChefPortfolio.stop(document.getElementById('pf-gallery'));
   if (p !== 'portfolio') ChefPortfolio.stopIntro(document.querySelector('#page-portfolio .cp-cover'));
   PAGES.forEach(id => {
@@ -1954,9 +1979,13 @@ function closeMenu() {
   document.getElementById('mobile-menu').classList.remove('open');
 }
 function checkSecretURL() {
+  const profile = window.location.hash.match(/^#chef=(\d{1,15}|d\d+)$/);
+  if (profile) { if(document.getElementById('page-portfolio').style.display !== 'block' || String(currentPortfolioId)!==profile[1]) openPortfolio(profile[1]); return; }
   if (window.location.hash === '#admin-cheflink') showPage('admin');
   if (window.location.hash === '#terms') showPage('terms');
   if (window.location.hash === '#find-chefs') showPage('directory');
+  if (window.location.hash === '#create-profile') showPage('upload');
+  if (window.location.hash === '#enquiry') showPage('inquiry');
 }
 window.addEventListener('hashchange', checkSecretURL);
 document.addEventListener('DOMContentLoaded', checkSecretURL);
@@ -2045,29 +2074,7 @@ function previewFile(input, prevId, phId) {
    CHEF CARD HTML
 ═══════════════════════════════════════════════ */
 function cardHTML(chef, onclickFn) {
-  const av = (chef.availability||'').toLowerCase().includes('immediate') ? 'badge-green' : 'badge-gold';
-  const cuisines = (chef.cuisine||[]).slice(0,3).map(c => `<span class="tag">${c}</span>`).join('');
-  return `<div class="chef-card" onclick="${onclickFn}">
-    <div class="card-hero">
-      ${chef.hero_url ? `<img src="${chef.hero_url}" alt="${chef.name}" onerror="this.style.display='none'">` : ''}
-      <div class="card-hero-overlay"></div>
-      ${chef.featured ? '<div class="badge badge-gold" style="position:absolute;top:9px;right:10px">Featured</div>' : ''}
-      ${chef.graduate ? '<div class="badge grad-badge" style="position:absolute;top:9px;left:10px">🎓 Graduate</div>' : ''}
-    </div>
-    <div class="card-body">
-      <div class="card-top">
-        ${chef.photo_url ? `<img class="card-photo" src="${chef.photo_url}" alt="${chef.name}">` : '<div class="card-photo" style="background:#E8E2D6;display:flex;align-items:center;justify-content:center;font-size:18px">👨‍🍳</div>'}
-        <div><div class="card-name">${chef.name}</div><div class="card-title">${chef.title||''}</div></div>
-      </div>
-      <div style="margin-bottom:8px">${cuisines}</div>
-      <div class="card-meta"><span>📍 ${chef.location||''}</span><span>⭐ ${chef.experience||0} yrs</span></div>
-      <p class="card-summary">${chef.summary||''}</p>
-      <div class="card-footer">
-        <span class="badge ${av}">${chef.availability||'Flexible'}</span>
-        <span style="font-size:12px;color:#C9A84C;font-weight:600">${chef.rate||''}</span>
-      </div>
-    </div>
-  </div>`;
+  return ChefDiscovery.card(chef);
 }
 
 /* ═══════════════════════════════════════════════
@@ -2108,18 +2115,10 @@ async function loadDirectory() {
 }
 
 function renderDirectory() {
-  const s  = (document.getElementById('dir-search')||{}).value||'';
-  const cu = (document.getElementById('dir-cuisine')||{}).value||'';
-  const av = (document.getElementById('dir-avail')||{}).value||'';
-  const f  = allChefs.filter(c => {
-    if (s  && !c.name.toLowerCase().includes(s.toLowerCase()) && !(c.cuisine||[]).join(' ').toLowerCase().includes(s.toLowerCase())) return false;
-    if (cu && !(c.cuisine||[]).includes(cu)) return false;
-    if (av && !(c.availability||'').toLowerCase().includes(av.toLowerCase())) return false;
-    if (window.__gradOnly && !c.graduate) return false;
-    return true;
-  });
+  ChefDiscovery.populate();
+  const f = allChefs.filter(ChefDiscovery.matches);
   const cnt = document.getElementById('dir-count');
-  if (cnt) cnt.textContent = f.length + (window.__gradOnly ? ' graduate chef'+(f.length===1?'':'s')+' available' : ' chefs available in Sydney');
+  if (cnt) { cnt.setAttribute('role','status'); cnt.textContent = f.length + ' chef profile'+(f.length===1?'':'s')+(window.__savedOnly?' in your shortlist':window.__gradOnly?' · graduate chefs':'')+' · confirm availability directly'; }
   const grid = document.getElementById('dir-grid');
   if (!grid) return;
   grid.innerHTML = f.length === 0
@@ -2131,6 +2130,7 @@ window.__gradOnly = false;
 function syncGradBtn(){
   const b = document.getElementById('dir-grad-btn'); if(!b) return;
   const on = window.__gradOnly;
+  b.setAttribute('aria-pressed',String(on));
   b.style.background = on ? '#C9A84C' : '';
   b.style.color = on ? '#1C1C1C' : '';
   b.style.borderColor = on ? '#C9A84C' : '';
@@ -2138,9 +2138,8 @@ function syncGradBtn(){
 function toggleGradFilter(){ window.__gradOnly = !window.__gradOnly; syncGradBtn(); renderDirectory(); }
 function showGraduates(){ window.__gradOnly = true; showPage('directory'); syncGradBtn(); renderDirectory(); }
 function clearDirFilters(){
-  const a=document.getElementById('dir-search'); if(a) a.value='';
-  const b=document.getElementById('dir-cuisine'); if(b) b.value='';
-  const c=document.getElementById('dir-avail'); if(c) c.value='';
+  ['dir-search','dir-cuisine','dir-avail','dir-location','dir-role','dir-work'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  window.__savedOnly = false;
   window.__gradOnly = false; syncGradBtn(); renderDirectory();
 }
 
@@ -2198,14 +2197,17 @@ document.addEventListener('keydown', function(e){
 /* ═══════════════════════════════════════════════
    PORTFOLIO
 ═══════════════════════════════════════════════ */
+let portfolioLoadSequence = 0;
 async function openPortfolio(id) {
+  if(!/^(?:\d{1,15}|d\d+)$/.test(String(id))) return;
+  const sequence=++portfolioLoadSequence;
   showLoading('Loading profile...');
   // Match as string OR number — handles both demo IDs ('d1') and Supabase numeric IDs
   let chef = allChefs.find(c => String(c.id) === String(id));
   if (!chef) {
     // Try Supabase if not found locally
     try {
-      const rows = await dbSelect(`id=eq.${id}&limit=1`);
+      const rows = await dbSelect(`id=eq.${id}&approved=eq.true&limit=1`);
       if (rows.length) chef = rows[0];
     } catch(e) { console.error(e); }
   }
@@ -2214,7 +2216,9 @@ async function openPortfolio(id) {
     chef = DEMO_CHEFS.find(c => String(c.id) === String(id));
   }
   hideLoading();
-  if (!chef) return;
+  if(sequence!==portfolioLoadSequence)return;
+  if (!chef || chef.approved===false) { showPage('directory'); return; }
+  if(!allChefs.some(c=>String(c.id)===String(chef.id))) allChefs.push(chef);
 
   currentPortfolioId = chef.id;
   document.getElementById('pf-hero').src   = chef.hero_url || '';
@@ -2225,25 +2229,25 @@ async function openPortfolio(id) {
   document.getElementById('pf-quals').textContent    = chef.qualifications || '';
 
   document.getElementById('pf-cuisines').innerHTML = (chef.cuisine||[]).map(c =>
-    `<span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-right:8px;font-weight:500">${c}</span>`).join('');
+    `<span style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#C9A84C;margin-right:8px;font-weight:500">${ChefDiscovery.esc(c)}</span>`).join('');
   if (chef.graduate) document.getElementById('pf-cuisines').innerHTML = '<span class="badge grad-badge" style="margin-right:8px">🎓 Graduate</span>' + document.getElementById('pf-cuisines').innerHTML;
   document.getElementById('pf-meta').innerHTML =
     `<span>📍 ${chef.location||''}</span><span>⭐ ${chef.experience||0} yrs</span><span>💰 ${chef.rate||''}</span>`;
   document.getElementById('pf-restaurants').innerHTML = (chef.restaurants||[]).map(r =>
-    `<div style="background:#F5F1E8;border:1px solid #E8E2D6;padding:7px 12px;border-radius:2px;font-size:13px;font-weight:500">${r}</div>`).join('');
+    `<div style="background:#F5F1E8;border:1px solid #E8E2D6;padding:7px 12px;border-radius:2px;font-size:13px;font-weight:500">${ChefDiscovery.esc(r)}</div>`).join('');
 
   const av = (chef.availability||'').toLowerCase().includes('immediate') ? 'badge-green' : 'badge-gold';
   document.getElementById('pf-sidebar').innerHTML = [
-    ['Status',    `<span class="badge ${av}">${chef.availability||'Flexible'}</span>`],
-    ['Work Type', (chef.work_type||[]).join(', ')||'Flexible'],
-    ['Rate',      `<span style="color:#C9A84C;font-weight:600">${chef.rate||''}</span>`],
-    ['Location',  chef.location||''],
-    chef.instagram ? ['Instagram', chef.instagram] : null
+    ['Status',    `<span style="color:#897039">${ChefDiscovery.esc(chef.availability||'Discuss with chef')}</span>`],
+    ['Work Type', ChefDiscovery.esc((chef.work_type||[]).join(', ')||'Discuss with chef')],
+    ['Rate',      `<span style="color:#897039;font-weight:600">${ChefDiscovery.esc(chef.rate||'Discuss with chef')}</span>`],
+    ['Location',  ChefDiscovery.esc(chef.location||'Discuss with chef')],
+    chef.instagram ? ['Instagram', ChefDiscovery.esc(chef.instagram)] : null
   ].filter(Boolean).map(([l,v]) =>
     `<div class="sidebar-row"><span style="color:#8A8580;font-size:12px">${l}</span><span style="font-weight:500;font-size:12px">${v}</span></div>`).join('');
 
   document.getElementById('pf-cuisine-list').innerHTML = (chef.cuisine||[]).map(c =>
-    `<div style="padding:6px 0;border-bottom:1px solid #E8E2D6;font-size:13px;font-weight:500">${c}</div>`).join('');
+    `<div style="padding:6px 0;border-bottom:1px solid #E8E2D6;font-size:13px;font-weight:500">${ChefDiscovery.esc(c)}</div>`).join('');
 
   const presentation = ChefPortfolio.settings(chef.presentation || chef.theme?.presentation);
   const shots = ChefPortfolio.items(chef);
@@ -2254,6 +2258,8 @@ async function openPortfolio(id) {
   document.getElementById('pf-gallery-section').style.display = shots.length ? '' : 'none';
   document.querySelector('#pf-gallery-section .pf-section-title').textContent = 'From My Kitchen';
   showPage('portfolio');
+  history.replaceState(null,'',location.pathname+location.search+'#chef='+encodeURIComponent(chef.id));
+  ChefDiscovery.portfolio(chef);
   ChefPortfolio.intro(document.querySelector('#page-portfolio .cp-cover'), presentation);
   ChefPortfolio.render(document.getElementById('pf-gallery'), shots, presentation, i => {
     const photos = shots.filter(s => s.src);
@@ -2390,13 +2396,7 @@ function resetUpload() {
 /* ═══════════════════════════════════════════════
    INQUIRY
 ═══════════════════════════════════════════════ */
-function submitInquiry() {
-  if (!document.getElementById('i-biz').value || !document.getElementById('i-email').value) {
-    alert('Business name and email are required.'); return;
-  }
-  document.getElementById('inq-form').style.display = 'none';
-  document.getElementById('inq-success').style.display = 'block';
-}
+function submitInquiry() { return ChefDiscovery.submit(); }
 
 /* ═══════════════════════════════════════════════
    ADMIN — PASSWORD
@@ -2413,7 +2413,7 @@ function lockAdmin() {
    ADMIN — TABS & DATA
 ═══════════════════════════════════════════════ */
 function adminTab(t) {
-  ['chefs','pending','export','hero','agent','presentation','dashboard'].forEach(id => {
+  ['chefs','pending','export','hero','agent','presentation','dashboard','enquiries'].forEach(id => {
     document.getElementById('admin-'+id).style.display = id === t ? 'block' : 'none';
     const tabEl = document.getElementById('at-'+id);
     if (tabEl) tabEl.classList.toggle('active', id === t);
@@ -2424,6 +2424,7 @@ function adminTab(t) {
   if (t === 'agent')   loadAgentAdmin();
   if (t === 'presentation') loadPresentationAdmin();
   if (t === 'dashboard') loadDashboard();
+  if (t === 'enquiries') ChefDiscovery.adminEnquiries();
 }
 
 async function loadAdminChefs() {
@@ -4173,5 +4174,6 @@ loadPresentation();
 </footer>
 </body>
 </html>
+
 
 
