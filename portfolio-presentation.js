@@ -29,7 +29,7 @@
     gallery.forEach((src, i) => {
       if (!safeSrc(src) || seen.has(src)) return;
       const dish = dishes.find(d => d.img === src) || {};
-      const caption = config.captions.find(c => c && c.src === src);
+      const caption = config.captions.find(c => c && (c.index === i || c.src === src));
       shots.push({ src, name: caption ? caption.caption : (dish.name || ''), desc: dish.desc, note: dish.chefNote, category: dish.category }); seen.add(src);
     });
     dishes.forEach(d => {

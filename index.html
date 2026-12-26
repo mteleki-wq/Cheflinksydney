@@ -257,7 +257,7 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <link rel="stylesheet" href="portfolio-presentation.css?v=20261226a">
-<script src="portfolio-presentation.js?v=20261226a"></script>
+<script src="portfolio-presentation.js?v=20261226b"></script>
 </head>
 <body>
 
@@ -2628,6 +2628,7 @@ function mountEditPresentation(chef) {
     if (!caption) {
       caption = document.createElement('input'); caption.type = 'text'; caption.id = 'edit-g' + i + '-caption';
       caption.className = 'cp-gallery-caption'; caption.placeholder = 'Dish name or photo caption';
+      caption.maxLength = 500;
       caption.setAttribute('aria-label', 'Caption for photo ' + (i + 1)); input.after(caption);
       const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = 'Remove photo';
       remove.className = 'btn'; remove.style.fontSize = '14px';
@@ -2635,7 +2636,7 @@ function mountEditPresentation(chef) {
       caption.after(remove);
     }
     const src = editExisting.gallery[i];
-    const saved = config.captions.find(c => c.src === src);
+    const saved = config.captions.find(c => c && (c.index === i || c.src === src));
     caption.value = saved ? saved.caption : (editExisting.dishes.find(d => d.img === src)?.name || '');
   }
   editPresentation = ChefPortfolio.mount(document.getElementById('edit-presentation'), {
@@ -2645,7 +2646,7 @@ function mountEditPresentation(chef) {
       for (let i = 0; i < 8; i++) {
         const image = document.getElementById('edit-g'+i+'-prev');
         if (image.style.display !== 'none' && image.getAttribute('src')) {
-          gallery.push(image.src); captions.push({ src: image.src, caption: document.getElementById('edit-g'+i+'-caption').value.trim() });
+          gallery.push(image.src); captions.push({ index: gallery.length - 1, caption: document.getElementById('edit-g'+i+'-caption').value.trim().slice(0,500) });
         }
       }
       return { name: document.getElementById('edit-name').value, hero_url: document.getElementById('edit-hero-prev').getAttribute('src') || '',
@@ -2727,7 +2728,7 @@ async function saveEdit() {
       hero_url:       heroUrl  || '',
       gallery_urls:   JSON.stringify(galleryUrls),
       dishes:         JSON.stringify(dishes),
-      theme: { ...editExisting.theme, presentation: { ...editPresentation.get(), captions: resolvedGallery.map((src, i) => ({ src, caption: document.getElementById('edit-g' + i + '-caption').value.trim() })).filter(c => c.src) } },
+      theme: { ...editExisting.theme, presentation: { ...editPresentation.get(), captions: resolvedGallery.flatMap((src, i) => src ? [{ caption: document.getElementById('edit-g' + i + '-caption').value.trim().slice(0,500) }] : []).map((c, index) => ({ index, ...c })) } },
       graduate:       document.getElementById('edit-graduate').checked
     };
 
