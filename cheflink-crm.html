@@ -613,7 +613,7 @@ function demoChefs(){
 async function loadChefs(){
   if(S.demo){ S.chefs = demoChefs(); return; }
   try{
-    S.chefs = await sb("GET", CONFIG.CHEFS_TABLE, "select=*&order="+C.created+".desc");
+    S.chefs = await sb("GET", CONFIG.CHEFS_TABLE, "select=id,created_at,name,email,title,phone,location,rate,experience,availability,cuisine,work_type,summary,bio,qualifications,restaurants,instagram,photo_url,hero_url,gallery_urls,dishes,approved,featured,plan,paid,paid_at,trial_days,graduate&order="+C.created+".desc");
   }catch(e){
     S.chefs = [];
     toast("Couldn't load chefs from Supabase — check the anon key in CONFIG.", true);

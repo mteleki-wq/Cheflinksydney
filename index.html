@@ -1492,8 +1492,11 @@ const HEADERS = {
 };
 
 /* Core DB helpers using Supabase REST API */
+/* Public (anon) reads list their columns explicitly and leave out edit_pin —
+   the database no longer lets the anon key read that column, so select=* would fail. */
+const PUBLIC_COLS = 'id,created_at,name,email,title,phone,location,rate,experience,availability,cuisine,work_type,summary,bio,qualifications,restaurants,instagram,photo_url,hero_url,gallery_urls,dishes,approved,featured,plan,paid,paid_at,trial_days,graduate';
 async function dbSelect(filter) {
-  const url = `${SUPABASE_URL}/rest/v1/${TABLE}?${filter||''}&order=created_at.desc`;
+  const url = `${SUPABASE_URL}/rest/v1/${TABLE}?select=${PUBLIC_COLS}&${filter||''}&order=created_at.desc`;
   const r = await fetch(url, { headers: HEADERS });
   if (!r.ok) { const e = await r.text(); throw new Error(e); }
   return (await r.json()).map(parseChef);
