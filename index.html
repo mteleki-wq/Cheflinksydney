@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="chef-discovery.js?v=20261226b"></script>
 <script src="chef-welcome.js?v=20261226a"></script>
+<script src="chef-guide.js?v=20261226a"></script>
 <title>ChefLink Sydney — Professional Chef Portfolio &amp; Venue Connection Platform</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxQzFDMUMiLz4KICA8dGV4dCB4PSI3IiB5PSI0NyIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjM4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjQzlBODRDIiBsZXR0ZXItc3BhY2luZz0iLTIiPkNMPC90ZXh0PgogIDxyZWN0IHg9IjciIHk9IjUxIiB3aWR0aD0iNTAiIGhlaWdodD0iMi41IiByeD0iMS4yIiBmaWxsPSIjQzlBODRDIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+">
 <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxQzFDMUMiLz4KICA8dGV4dCB4PSI3IiB5PSI0NyIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjM4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjQzlBODRDIiBsZXR0ZXItc3BhY2luZz0iLTIiPkNMPC90ZXh0PgogIDxyZWN0IHg9IjciIHk9IjUxIiB3aWR0aD0iNTAiIGhlaWdodD0iMi41IiByeD0iMS4yIiBmaWxsPSIjQzlBODRDIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+">
@@ -262,6 +263,7 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
 <script src="portfolio-presentation.js?v=20261226d"></script>
 <link rel="stylesheet" href="chef-discovery.css?v=20261226b">
 <link rel="stylesheet" href="chef-welcome.css?v=20261226a">
+<link rel="stylesheet" href="chef-guide.css?v=20261226a">
 </head>
 <body>
 
@@ -949,8 +951,21 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
           </div>
         </div>
         <div id="admin-agent" style="display:none">
-          <h2 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:6px">AI Agent</h2>
-          <p style="font-size:13px;color:#8A8580;margin-bottom:20px">Paste your Jotform AI Agent embed code below. It shows as a chat bubble on the public site (bottom-right) for every visitor, and is hidden automatically while anyone is editing a profile or using the admin panel.</p>
+          <h2 style="font-family:'Playfair Display',serif;font-size:22px;margin-bottom:6px">Chatbot &amp; AI Agent</h2>
+          <p style="font-size:13px;color:#756d5e;margin-bottom:20px">Choose how visitors get help. ChefLink Guide answers using current public profiles and website information. Keep Jotform available as an alternative. Assistants are hidden in admin and profile-editing screens.</p>
+          <div class="cg-admin" style="background:#fff;border:1px solid #E8E2D6;border-radius:6px;padding:22px;max-width:760px;margin-bottom:20px">
+            <h3 style="font-size:17px">ChefLink Guide</h3>
+            <div class="cg-admin-grid">
+              <label for="cg-admin-mode">Assistant shown to visitors<select id="cg-admin-mode" class="inp"><option value="builtin">ChefLink Guide only — recommended</option><option value="jotform">Jotform agent only</option><option value="both">Both — visitor chooses</option><option value="off">Off</option></select></label>
+              <label for="cg-admin-limit">Maximum AI requests per day<input id="cg-admin-limit" class="inp" type="number" min="0" max="500" step="1" value="60" required></label>
+            </div>
+            <p class="cg-admin-note">This limit applies to the whole site, resets at midnight Sydney time and counts failed AI attempts too. Set 0 for basic site guidance without AI calls. Visitors also have short-term limits. AI usage is billed through your existing AI service.</p>
+            <label for="cg-admin-welcome">Welcome message<input id="cg-admin-welcome" class="inp" maxlength="240"></label>
+            <label for="cg-admin-notes" style="margin-top:14px">Extra public guidance or FAQs<textarea id="cg-admin-notes" class="inp" rows="5" maxlength="3000" placeholder="Add useful public information for chefs or venues…"></textarea></label>
+            <p class="cg-admin-note">These notes are public knowledge for the guide. Add information visitors may read; keep PINs and private information out. Profile data, plan prices and homepage wording are refreshed from the site.</p>
+            <button id="cg-admin-save" class="btn btn-dark" type="button" style="font-size:12px;margin-top:10px" onclick="ChefGuide.saveAdmin()">Save &amp; publish assistant settings</button>
+            <p id="cg-admin-status" class="cg-admin-status" role="status"></p><p id="cg-admin-usage" class="cg-admin-note"></p>
+          </div>
           <div style="background:#fff;border:1px solid #E8E2D6;border-radius:2px;padding:22px;max-width:760px">
             <h3 style="font-size:15px;margin-bottom:8px">Jotform AI Agent embed code</h3>
             <p style="font-size:12px;color:#8A8580;margin-bottom:12px;line-height:1.6">In Jotform: open your AI Agent &rarr; Publish &rarr; Embed, copy the full snippet (usually a &lt;script&gt; tag) and paste it here. Save to publish it live for everyone.</p>
@@ -2004,6 +2019,8 @@ function closeMenu() {
   document.getElementById('mobile-menu').classList.remove('open');
 }
 function checkSecretURL() {
+  if (window.location.hash === '#guide-styles') { guideNavigate({key:'styles'}); return; }
+  if (window.location.hash === '#guide-pricing') { guideNavigate({key:'pricing'}); return; }
   const profile = window.location.hash.match(/^#chef=(\d{1,15}|d\d+)$/);
   if (profile) { if(document.getElementById('page-portfolio').style.display !== 'block' || String(currentPortfolioId)!==profile[1]) openPortfolio(profile[1]); return; }
   if (window.location.hash === '#admin-cheflink') showPage('admin');
@@ -3799,10 +3816,19 @@ function injectAIAgent(code) {
   });
 }
 async function loadAIAgent() {
-  const code = await dbGetSetting('ai_agent');
+  const [code,settings] = await Promise.all([dbGetSetting('ai_agent'),dbGetSetting('chefguide_config')]);
   window.__aiAgentCode = code || '';
-  injectAIAgent(window.__aiAgentCode);
+  ChefGuide.init({url:SUPABASE_URL,key:SUPABASE_KEY,settings,jotform:window.__aiAgentCode,mountJotform:injectAIAgent,isHidden:isEditingActive,context:()=>{const page=PAGES.find(p=>document.getElementById('page-'+p)?.style.display==='block')||'home';return {page:page==='upload'?'signup':page,chef_id:page==='portfolio'?currentPortfolioId:null};},navigate:guideNavigate});
   updateAgentVisibility();
+}
+
+function guideNavigate(link){
+  if(link.key==='chef'&&/^\d{1,15}$/.test(String(link.chef_id)))return openPortfolio(link.chef_id);
+  if(link.key==='directory')return showPage('directory');
+  if(link.key==='signup'){location.href='chef-signup.html';return;}
+  if(link.key==='terms')return showPage('terms');
+  if(link.key==='styles'){showPage('home');return ChefWelcome.examples(document.querySelector('.cl-text-button'));}
+  if(link.key==='pricing'){showPage('home');return loadFeatured().then(()=>document.getElementById('pricing-grid-el')?.closest('.section').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));}
 }
 
 // Agent is hidden while editing (admin or chef) or on the admin page
@@ -3821,6 +3847,7 @@ function updateAgentVisibility() {
   const hide = isEditingActive();
   if (host) host.style.display = hide ? 'none' : '';
   document.body.classList.toggle('cl-editing', hide);
+  ChefGuide.syncVisibility();
 }
 
 // Admin panel controls
@@ -3828,7 +3855,7 @@ async function loadAgentAdmin() {
   const ta = document.getElementById('ai-agent-code');
   if (!ta) return;
   showLoading('Loading...');
-  const code = await dbGetSetting('ai_agent');
+  const [code] = await Promise.all([dbGetSetting('ai_agent'),ChefGuide.loadAdmin()]);
   hideLoading();
   ta.value = code || '';
 }
@@ -3844,7 +3871,7 @@ async function saveAIAgentSetting() {
   }
   hideLoading();
   window.__aiAgentCode = code;
-  injectAIAgent(code);
+  ChefGuide.configure(undefined,code);
   updateAgentVisibility();
   showToast(code ? '\u2713 AI agent saved & live' : 'AI agent removed');
 }
@@ -3857,7 +3884,7 @@ async function removeAIAgentSetting() {
   hideLoading();
   if (ta) ta.value = '';
   window.__aiAgentCode = '';
-  injectAIAgent('');
+  ChefGuide.configure(undefined,'');
   updateAgentVisibility();
   showToast('AI agent removed');
 }

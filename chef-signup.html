@@ -161,6 +161,8 @@ textarea{ resize:vertical; min-height:100px; }
 <script src="portfolio-presentation.js?v=20261226d"></script>
 <link rel="stylesheet" href="chef-welcome.css?v=20261226a">
 <script src="chef-welcome.js?v=20261226a"></script>
+<link rel="stylesheet" href="chef-guide.css?v=20261226a">
+<script src="chef-guide.js?v=20261226a"></script>
 </head>
 <body>
 
@@ -344,6 +346,7 @@ function goStep(n){
   $$('#stepBar .step-line').forEach((l, i) => l.classList.toggle('done', typeof n === 'number' && i + 1 < n));
   window.scrollTo({ top: 0, behavior: 'smooth' });
   window.chefSetupGuide?.refresh();
+  ChefGuide.syncVisibility();
 }
 $('#back2').addEventListener('click', () => goStep(1));
 $('#next2').addEventListener('click', () => goStep(3));
@@ -954,6 +957,13 @@ window.chefSetupGuide = ChefWelcome.initSignup({url:CONFIG.SUPABASE_URL,key:CONF
   experience:$('#years').value!==''||!!$('#certs').value.trim()||!!$('#restaurants').value.trim()||$('#flagGraduate').checked,
   availability:!!$('#availability').value.trim()&&chipValues('#workChips').length>0
 })});
+
+// Only the public guide is enabled during signup; no form fields are sent to it.
+(async()=>{
+  let settings=null;
+  try{const r=await fetch(CONFIG.SUPABASE_URL+'/rest/v1/site_settings?select=value&key=eq.chefguide_config&limit=1',{headers:{apikey:CONFIG.SUPABASE_ANON_KEY,Authorization:'Bearer '+CONFIG.SUPABASE_ANON_KEY}});if(r.ok)settings=(await r.json())[0]?.value||null;}catch{}
+  ChefGuide.init({url:CONFIG.SUPABASE_URL,key:CONFIG.SUPABASE_ANON_KEY,settings,signup:true,context:()=>({page:'signup'}),isHidden:()=>document.getElementById('panelDone').classList.contains('show')});
+})();
 
 /* ================================================================
    PUBLISH — insert one row into the ChefLink Supabase table with
