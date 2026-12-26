@@ -13,7 +13,7 @@
 
        1. RESUME  → drop a PDF/Word file (or paste text).
                     The profile is filled in automatically.
-       2. PHOTOS  → a photo of you + up to 4 dishes, each with
+       2. PHOTOS  → a photo of you + up to 8 dishes, each with
                     a dish name. Photos are compressed in the
                     browser (max 1300px, JPEG 0.85).
        3. CHECK   → review the pre-filled form, fill any gaps,
@@ -157,6 +157,8 @@ textarea{ resize:vertical; min-height:100px; }
 /* ============ DONE SCREEN ============ */
 .done-tick{ width:90px; height:90px; border-radius:50%; background:var(--gold); color:#fff; font-size:44px; display:flex; align-items:center; justify-content:center; margin:0 auto 22px; }
 </style>
+<link rel="stylesheet" href="portfolio-presentation.css?v=20261226a">
+<script src="portfolio-presentation.js?v=20261226a"></script>
 </head>
 <body>
 
@@ -214,9 +216,10 @@ textarea{ resize:vertical; min-height:100px; }
   <section class="panel" id="panel2">
     <div class="card">
       <h2>Step 2 — Add your photos</h2>
-      <p class="hint">A friendly photo of you, and up to four of your best dishes. Give each dish a name. You can skip any of these.</p>
+      <p class="hint">A friendly photo of you, and up to eight of your best dishes. Give each dish a name. You can skip any of these.</p>
 
       <div class="photo-grid" id="photoGrid"></div>
+      <div id="signup-presentation"></div>
 
       <div class="btn-row">
         <button class="btn btn-ghost" id="back2">← Back</button>
@@ -337,7 +340,7 @@ $('#togglePaste').addEventListener('click', () => {
 });
 
 /* ================================================================
-   PHOTO SLOTS — profile + 4 dishes, each dish gets a name.
+   PHOTO SLOTS — profile + 8 dishes, each dish gets a name.
    Photos are compressed in the browser before upload:
    longest side 1300px, JPEG quality 0.85.
    ================================================================ */
@@ -347,6 +350,10 @@ const IMAGE_SLOTS = [
   { key:'dish2',   label:'Dish 2 (optional)', icon:'🍽️', dish:true },
   { key:'dish3',   label:'Dish 3 (optional)', icon:'🍽️', dish:true },
   { key:'dish4',   label:'Dish 4 (optional)', icon:'🍽️', dish:true },
+  { key:'dish5', label:'Dish 5 (optional)', icon:'🍽️', dish:true },
+  { key:'dish6', label:'Dish 6 (optional)', icon:'🍽️', dish:true },
+  { key:'dish7', label:'Dish 7 (optional)', icon:'🍽️', dish:true },
+  { key:'dish8', label:'Dish 8 (optional)', icon:'🍽️', dish:true },
 ];
 const imageStore = {};   /* key → { name, dataUrl } */
 
@@ -913,6 +920,15 @@ function runExtraction(text){
   setTimeout(() => goStep(2), 1200);
 }
 
+const signupPresentation = ChefPortfolio.mount(document.getElementById('signup-presentation'), {
+  getChef: () => ({
+    name: [$('#firstName').value, $('#surname').value].filter(Boolean).join(' '),
+    hero_url: imageStore.dish1?.dataUrl || '',
+    gallery_urls: IMAGE_SLOTS.filter(s => s.dish).map(s => imageStore[s.key]?.dataUrl).filter(Boolean),
+    dishes: IMAGE_SLOTS.filter(s => s.dish && imageStore[s.key]).map(s => ({ img: imageStore[s.key].dataUrl, name: $('#name_' + s.key)?.value.trim() || '' }))
+  })
+});
+
 /* ================================================================
    PUBLISH — insert one row into the ChefLink Supabase table with
    approved = false. The chef appears in the directory only after
@@ -932,7 +948,7 @@ function buildPayload(urls){
   const insta = $('#instagram').value.trim();
 
   /* dishes — EXACT ChefLink structure: [{ name, category, img, desc, chefNote }] */
-  const dishes = ['dish1','dish2','dish3','dish4']
+  const dishes = IMAGE_SLOTS.filter(s => s.dish).map(s => s.key)
     .filter(k => urls[k])
     .map(k => ({
       name:     ($('#name_' + k)?.value || '').trim(),
@@ -943,7 +959,7 @@ function buildPayload(urls){
     }));
 
   /* gallery — all dish photo URLs as a JSON array (stored as text) */
-  const gallery = ['dish1','dish2','dish3','dish4'].map(k => urls[k]).filter(Boolean);
+  const gallery = IMAGE_SLOTS.filter(s => s.dish).map(s => s.key).map(k => urls[k]).filter(Boolean);
 
   /* previous restaurants — comma-separated input → JSON array string,
      matching the live "restaurants" column format (e.g. []) */
@@ -976,6 +992,7 @@ function buildPayload(urls){
     hero_url:     urls.dish1   || '',    /* best dish doubles as the hero */
     gallery_urls: gallery.length ? JSON.stringify(gallery) : null,
     dishes:       dishes.length  ? JSON.stringify(dishes)  : null,
+    theme: { presentation: signupPresentation.get() },
     graduate: $('#flagGraduate').checked,
     featured: false,
     plan: 'free',
@@ -1020,10 +1037,7 @@ $('#btnPublish').addEventListener('click', async () => {
   btn.disabled = true;
   try {
     /* 1. upload photos to Supabase Storage (same buckets as the main site) */
-    const slots = [
-      ['profile', 'profiles'], ['dish1', 'dishes'],
-      ['dish2', 'dishes'], ['dish3', 'dishes'], ['dish4', 'dishes'],
-    ].filter(([k]) => imageStore[k]);
+    const slots = IMAGE_SLOTS.map(s => [s.key, s.dish ? 'dishes' : 'profiles']).filter(([k]) => imageStore[k]);
     const urls = {};
     let done = 0, failed = 0;
     for (const [key, folder] of slots) {
@@ -1032,7 +1046,7 @@ $('#btnPublish').addEventListener('click', async () => {
       urls[key] = await storageUpload(imageStore[key].blob, folder);
       if (!urls[key]) failed++;
     }
-    if (failed) console.warn(failed + ' photo(s) failed to upload — publishing without them.');
+    if (failed) throw new Error('A photo could not be uploaded. Your profile has not been published. Please try again.');
 
     /* 2. insert the chef row */
     setStatus(publishStatus, 'busy', 'Publishing your profile…');
@@ -1059,3 +1073,4 @@ $('#btnPublish').addEventListener('click', async () => {
 </script>
 </body>
 </html>
+

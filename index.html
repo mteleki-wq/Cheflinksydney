@@ -256,6 +256,8 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="portfolio-presentation.css?v=20261226a">
+<script src="portfolio-presentation.js?v=20261226a"></script>
 </head>
 <body>
 
@@ -547,7 +549,7 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
       </div>
       <div class="form-section">
         <div class="form-section-title">3. Gallery Photos</div>
-        <p style="font-size:12px;color:#8A8580;margin-bottom:14px">Upload up to 4 photos of your food and kitchen work.</p>
+        <p style="font-size:12px;color:#8A8580;margin-bottom:14px">Upload up to 8 photos of your food and kitchen work.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
           <div><label class="label" style="margin-bottom:6px">Photo 1</label>
             <label class="img-upload-box img-upload-box-gallery" onclick="document.getElementById('u-g0').click()">
@@ -576,6 +578,34 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
               <div id="u-g3-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">📷</div><div style="font-size:11px;color:#8A8580">Add photo</div></div>
             </label>
             <input type="file" id="u-g3" accept="image/*" style="display:none" onchange="previewFile(this,'u-g3-prev','u-g3-ph')">
+          </div>
+<div><label class="label" style="margin-bottom:6px">Photo 5</label>
+            <label class="img-upload-box img-upload-box-gallery" onclick="document.getElementById('u-g4').click()">
+              <img id="u-g4-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+              <div id="u-g4-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">📷</div><div style="font-size:11px;color:#8A8580">Add photo</div></div>
+            </label>
+            <input type="file" id="u-g4" accept="image/*" style="display:none" onchange="previewFile(this,'u-g4-prev','u-g4-ph')">
+          </div>
+<div><label class="label" style="margin-bottom:6px">Photo 6</label>
+            <label class="img-upload-box img-upload-box-gallery" onclick="document.getElementById('u-g5').click()">
+              <img id="u-g5-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+              <div id="u-g5-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">📷</div><div style="font-size:11px;color:#8A8580">Add photo</div></div>
+            </label>
+            <input type="file" id="u-g5" accept="image/*" style="display:none" onchange="previewFile(this,'u-g5-prev','u-g5-ph')">
+          </div>
+<div><label class="label" style="margin-bottom:6px">Photo 7</label>
+            <label class="img-upload-box img-upload-box-gallery" onclick="document.getElementById('u-g6').click()">
+              <img id="u-g6-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+              <div id="u-g6-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">📷</div><div style="font-size:11px;color:#8A8580">Add photo</div></div>
+            </label>
+            <input type="file" id="u-g6" accept="image/*" style="display:none" onchange="previewFile(this,'u-g6-prev','u-g6-ph')">
+          </div>
+<div><label class="label" style="margin-bottom:6px">Photo 8</label>
+            <label class="img-upload-box img-upload-box-gallery" onclick="document.getElementById('u-g7').click()">
+              <img id="u-g7-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+              <div id="u-g7-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">📷</div><div style="font-size:11px;color:#8A8580">Add photo</div></div>
+            </label>
+            <input type="file" id="u-g7" accept="image/*" style="display:none" onchange="previewFile(this,'u-g7-prev','u-g7-ph')">
           </div>
         </div>
       </div>
@@ -1232,7 +1262,37 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
           </label>
           <input type="file" id="edit-g3" accept="image/*" style="display:none" onchange="previewFile(this,'edit-g3-prev','edit-g3-ph')">
         </div>
+<div><label class="label" style="margin-bottom:6px">Photo 5</label>
+          <label class="img-upload-box img-upload-box-gallery" onclick="document.getElementById('edit-g4').click()">
+            <img id="edit-g4-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+            <div id="edit-g4-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">📷</div><div style="font-size:11px;color:#8A8580">Add / replace</div></div>
+          </label>
+          <input type="file" id="edit-g4" accept="image/*" style="display:none" onchange="previewFile(this,'edit-g4-prev','edit-g4-ph')">
+        </div>
+<div><label class="label" style="margin-bottom:6px">Photo 6</label>
+          <label class="img-upload-box img-upload-box-gallery" onclick="document.getElementById('edit-g5').click()">
+            <img id="edit-g5-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+            <div id="edit-g5-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">📷</div><div style="font-size:11px;color:#8A8580">Add / replace</div></div>
+          </label>
+          <input type="file" id="edit-g5" accept="image/*" style="display:none" onchange="previewFile(this,'edit-g5-prev','edit-g5-ph')">
+        </div>
+<div><label class="label" style="margin-bottom:6px">Photo 7</label>
+          <label class="img-upload-box img-upload-box-gallery" onclick="document.getElementById('edit-g6').click()">
+            <img id="edit-g6-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+            <div id="edit-g6-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">📷</div><div style="font-size:11px;color:#8A8580">Add / replace</div></div>
+          </label>
+          <input type="file" id="edit-g6" accept="image/*" style="display:none" onchange="previewFile(this,'edit-g6-prev','edit-g6-ph')">
+        </div>
+<div><label class="label" style="margin-bottom:6px">Photo 8</label>
+          <label class="img-upload-box img-upload-box-gallery" onclick="document.getElementById('edit-g7').click()">
+            <img id="edit-g7-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+            <div id="edit-g7-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">📷</div><div style="font-size:11px;color:#8A8580">Add / replace</div></div>
+          </label>
+          <input type="file" id="edit-g7" accept="image/*" style="display:none" onchange="previewFile(this,'edit-g7-prev','edit-g7-ph')">
+        </div>
       </div>
+
+      <div id="edit-presentation"></div>
 
       <!-- 4. Dishes -->
       <div class="form-section-title" style="margin:20px 0 12px" data-admin-only>4. Signature Dishes</div>
@@ -1269,6 +1329,114 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
         </div>
         <div style="margin-bottom:8px"><label class="label">Description</label><textarea class="inp" id="edit-d1-desc" rows="2" style="resize:vertical"></textarea></div>
         <div><label class="label">Chef's Note</label><textarea class="inp" id="edit-d1-note" rows="2" style="resize:vertical"></textarea></div>
+      </div>
+
+      <div style="background:#F5F1E8;border:1px solid #E8E2D6;border-radius:4px;padding:16px" data-admin-only>
+        <div style="font-size:13px;font-weight:500;margin-bottom:12px">Dish 3 <span style="color:#8A8580;font-weight:400;font-size:12px">(optional)</span></div>
+        <div class="form-row">
+          <div><label class="label">Dish Name</label><input class="inp" id="edit-d2-name" placeholder="e.g. Bouillabaisse"></div>
+          <div><label class="label">Cuisine Category</label><input class="inp" id="edit-d2-cat" placeholder="e.g. Seafood"></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <label class="label">Dish Photo</label>
+          <label class="img-upload-box img-upload-box-dish" onclick="document.getElementById('edit-d2-file').click()">
+            <img id="edit-d2-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+            <div id="edit-d2-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">🥘</div><div style="font-size:11px;color:#8A8580">Upload / replace</div></div>
+          </label>
+          <input type="file" id="edit-d2-file" accept="image/*" style="display:none" onchange="previewFile(this,'edit-d2-prev','edit-d2-ph')">
+        </div>
+        <div style="margin-bottom:8px"><label class="label">Description</label><textarea class="inp" id="edit-d2-desc" rows="2" style="resize:vertical"></textarea></div>
+        <div><label class="label">Chef's Note</label><textarea class="inp" id="edit-d2-note" rows="2" style="resize:vertical"></textarea></div>
+      </div>
+
+      <div style="background:#F5F1E8;border:1px solid #E8E2D6;border-radius:4px;padding:16px" data-admin-only>
+        <div style="font-size:13px;font-weight:500;margin-bottom:12px">Dish 4 <span style="color:#8A8580;font-weight:400;font-size:12px">(optional)</span></div>
+        <div class="form-row">
+          <div><label class="label">Dish Name</label><input class="inp" id="edit-d3-name" placeholder="e.g. Bouillabaisse"></div>
+          <div><label class="label">Cuisine Category</label><input class="inp" id="edit-d3-cat" placeholder="e.g. Seafood"></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <label class="label">Dish Photo</label>
+          <label class="img-upload-box img-upload-box-dish" onclick="document.getElementById('edit-d3-file').click()">
+            <img id="edit-d3-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+            <div id="edit-d3-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">🥘</div><div style="font-size:11px;color:#8A8580">Upload / replace</div></div>
+          </label>
+          <input type="file" id="edit-d3-file" accept="image/*" style="display:none" onchange="previewFile(this,'edit-d3-prev','edit-d3-ph')">
+        </div>
+        <div style="margin-bottom:8px"><label class="label">Description</label><textarea class="inp" id="edit-d3-desc" rows="2" style="resize:vertical"></textarea></div>
+        <div><label class="label">Chef's Note</label><textarea class="inp" id="edit-d3-note" rows="2" style="resize:vertical"></textarea></div>
+      </div>
+
+      <div style="background:#F5F1E8;border:1px solid #E8E2D6;border-radius:4px;padding:16px" data-admin-only>
+        <div style="font-size:13px;font-weight:500;margin-bottom:12px">Dish 5 <span style="color:#8A8580;font-weight:400;font-size:12px">(optional)</span></div>
+        <div class="form-row">
+          <div><label class="label">Dish Name</label><input class="inp" id="edit-d4-name" placeholder="e.g. Bouillabaisse"></div>
+          <div><label class="label">Cuisine Category</label><input class="inp" id="edit-d4-cat" placeholder="e.g. Seafood"></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <label class="label">Dish Photo</label>
+          <label class="img-upload-box img-upload-box-dish" onclick="document.getElementById('edit-d4-file').click()">
+            <img id="edit-d4-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+            <div id="edit-d4-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">🥘</div><div style="font-size:11px;color:#8A8580">Upload / replace</div></div>
+          </label>
+          <input type="file" id="edit-d4-file" accept="image/*" style="display:none" onchange="previewFile(this,'edit-d4-prev','edit-d4-ph')">
+        </div>
+        <div style="margin-bottom:8px"><label class="label">Description</label><textarea class="inp" id="edit-d4-desc" rows="2" style="resize:vertical"></textarea></div>
+        <div><label class="label">Chef's Note</label><textarea class="inp" id="edit-d4-note" rows="2" style="resize:vertical"></textarea></div>
+      </div>
+
+      <div style="background:#F5F1E8;border:1px solid #E8E2D6;border-radius:4px;padding:16px" data-admin-only>
+        <div style="font-size:13px;font-weight:500;margin-bottom:12px">Dish 6 <span style="color:#8A8580;font-weight:400;font-size:12px">(optional)</span></div>
+        <div class="form-row">
+          <div><label class="label">Dish Name</label><input class="inp" id="edit-d5-name" placeholder="e.g. Bouillabaisse"></div>
+          <div><label class="label">Cuisine Category</label><input class="inp" id="edit-d5-cat" placeholder="e.g. Seafood"></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <label class="label">Dish Photo</label>
+          <label class="img-upload-box img-upload-box-dish" onclick="document.getElementById('edit-d5-file').click()">
+            <img id="edit-d5-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+            <div id="edit-d5-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">🥘</div><div style="font-size:11px;color:#8A8580">Upload / replace</div></div>
+          </label>
+          <input type="file" id="edit-d5-file" accept="image/*" style="display:none" onchange="previewFile(this,'edit-d5-prev','edit-d5-ph')">
+        </div>
+        <div style="margin-bottom:8px"><label class="label">Description</label><textarea class="inp" id="edit-d5-desc" rows="2" style="resize:vertical"></textarea></div>
+        <div><label class="label">Chef's Note</label><textarea class="inp" id="edit-d5-note" rows="2" style="resize:vertical"></textarea></div>
+      </div>
+
+      <div style="background:#F5F1E8;border:1px solid #E8E2D6;border-radius:4px;padding:16px" data-admin-only>
+        <div style="font-size:13px;font-weight:500;margin-bottom:12px">Dish 7 <span style="color:#8A8580;font-weight:400;font-size:12px">(optional)</span></div>
+        <div class="form-row">
+          <div><label class="label">Dish Name</label><input class="inp" id="edit-d6-name" placeholder="e.g. Bouillabaisse"></div>
+          <div><label class="label">Cuisine Category</label><input class="inp" id="edit-d6-cat" placeholder="e.g. Seafood"></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <label class="label">Dish Photo</label>
+          <label class="img-upload-box img-upload-box-dish" onclick="document.getElementById('edit-d6-file').click()">
+            <img id="edit-d6-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+            <div id="edit-d6-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">🥘</div><div style="font-size:11px;color:#8A8580">Upload / replace</div></div>
+          </label>
+          <input type="file" id="edit-d6-file" accept="image/*" style="display:none" onchange="previewFile(this,'edit-d6-prev','edit-d6-ph')">
+        </div>
+        <div style="margin-bottom:8px"><label class="label">Description</label><textarea class="inp" id="edit-d6-desc" rows="2" style="resize:vertical"></textarea></div>
+        <div><label class="label">Chef's Note</label><textarea class="inp" id="edit-d6-note" rows="2" style="resize:vertical"></textarea></div>
+      </div>
+
+      <div style="background:#F5F1E8;border:1px solid #E8E2D6;border-radius:4px;padding:16px" data-admin-only>
+        <div style="font-size:13px;font-weight:500;margin-bottom:12px">Dish 8 <span style="color:#8A8580;font-weight:400;font-size:12px">(optional)</span></div>
+        <div class="form-row">
+          <div><label class="label">Dish Name</label><input class="inp" id="edit-d7-name" placeholder="e.g. Bouillabaisse"></div>
+          <div><label class="label">Cuisine Category</label><input class="inp" id="edit-d7-cat" placeholder="e.g. Seafood"></div>
+        </div>
+        <div style="margin-bottom:10px">
+          <label class="label">Dish Photo</label>
+          <label class="img-upload-box img-upload-box-dish" onclick="document.getElementById('edit-d7-file').click()">
+            <img id="edit-d7-prev" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover">
+            <div id="edit-d7-ph" style="text-align:center"><div style="font-size:20px;margin-bottom:3px">🥘</div><div style="font-size:11px;color:#8A8580">Upload / replace</div></div>
+          </label>
+          <input type="file" id="edit-d7-file" accept="image/*" style="display:none" onchange="previewFile(this,'edit-d7-prev','edit-d7-ph')">
+        </div>
+        <div style="margin-bottom:8px"><label class="label">Description</label><textarea class="inp" id="edit-d7-desc" rows="2" style="resize:vertical"></textarea></div>
+        <div><label class="label">Chef's Note</label><textarea class="inp" id="edit-d7-note" rows="2" style="resize:vertical"></textarea></div>
       </div>
 
       <!-- 5. Cuisine -->
@@ -1384,12 +1552,12 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
 
 <div id="lightbox" class="lb" style="display:none" onclick="lbBackdrop(event)">
   <button class="lb-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
-  <button class="lb-arrow lb-prev" onclick="lbPrev()" aria-label="Previous">&#8249;</button>
+  <button id="lb-prev" class="lb-arrow lb-prev" onclick="lbPrev()" aria-label="Previous">&#8249;</button>
   <div class="lb-stage">
     <img id="lb-img" class="lb-img" src="" alt="">
     <div id="lb-cap" class="lb-cap"></div>
   </div>
-  <button class="lb-arrow lb-next" onclick="lbNext()" aria-label="Next">&#8250;</button>
+  <button id="lb-next" class="lb-arrow lb-next" onclick="lbNext()" aria-label="Next">&#8250;</button>
   <div class="lb-bottom">
     <div id="lb-strip" class="lb-strip"></div>
     <div id="lb-counter" class="lb-counter"></div>
@@ -1494,7 +1662,7 @@ const HEADERS = {
 /* Core DB helpers using Supabase REST API */
 /* Public (anon) reads list their columns explicitly and leave out edit_pin —
    the database no longer lets the anon key read that column, so select=* would fail. */
-const PUBLIC_COLS = 'id,created_at,name,email,title,phone,location,rate,experience,availability,cuisine,work_type,summary,bio,qualifications,restaurants,instagram,photo_url,hero_url,gallery_urls,dishes,approved,featured,plan,paid,paid_at,trial_days,graduate';
+const PUBLIC_COLS = 'id,created_at,name,email,title,phone,location,rate,experience,availability,cuisine,work_type,summary,bio,qualifications,restaurants,instagram,photo_url,hero_url,gallery_urls,dishes,approved,featured,plan,paid,paid_at,trial_days,graduate,presentation:theme->presentation';
 async function dbSelect(filter) {
   const url = `${SUPABASE_URL}/rest/v1/${TABLE}?select=${PUBLIC_COLS}&${filter||''}&order=created_at.desc`;
   const r = await fetch(url, { headers: HEADERS });
@@ -1733,6 +1901,7 @@ function showToast(msg, dur) {
 const PAGES = ['home','directory','portfolio','upload','inquiry','terms','admin'];
 
 function showPage(p) {
+  if (p !== 'portfolio') ChefPortfolio.stop(document.getElementById('pf-gallery'));
   PAGES.forEach(id => {
     const el = document.getElementById('page-'+id);
     if (el) el.style.display = id === p ? 'block' : 'none';
@@ -1816,6 +1985,7 @@ async function fetchAllChefs() {
 function parseChef(row) {
   return {
     ...row,
+    presentation: ChefPortfolio.settings(row.presentation || row.theme?.presentation),
     cuisine:   tryParse(row.cuisine,   []),
     work_type: tryParse(row.work_type, []),
     gallery_urls: tryParse(row.gallery_urls, []),
@@ -1834,7 +2004,28 @@ function tryParse(val, fallback) {
 ═══════════════════════════════════════════════ */
 async function uploadImage(file, folder) {
   if (!file) return null;
-  return await storageUpload(file, folder);
+  const blob = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read your photo. Please try a JPG or PNG.'));
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = () => reject(new Error('Could not open your photo. Please try a JPG or PNG.'));
+      image.onload = () => {
+        const ratio = Math.min(1, 1600 / Math.max(image.width, image.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.width * ratio));
+        canvas.height = Math.max(1, Math.round(image.height * ratio));
+        canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+        canvas.toBlob(b => b ? resolve(b) : reject(new Error('Could not prepare your photo.')), 'image/jpeg', .85);
+      };
+      image.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  const photo = new File([blob], 'portfolio.jpg', { type: 'image/jpeg' });
+  const url = await storageUpload(photo, folder);
+  if (!url) throw new Error('A photo could not be uploaded. Your changes have not been saved. Please try again.');
+  return url;
 }
 
 function previewFile(input, prevId, phId) {
@@ -1968,6 +2159,7 @@ function openLightbox(items, idx){
   if(!items || !items.length) return;
   window.__lb = { items: items, idx: Math.max(0, Math.min(idx|0, items.length-1)) };
   const lb = document.getElementById('lightbox');
+  lb.dataset.motion = String(!document.getElementById('page-portfolio').classList.contains('cp-motion-off'));
   lb.style.display = 'flex';
   document.body.style.overflow = 'hidden';
   lbRender();
@@ -2052,42 +2244,22 @@ async function openPortfolio(id) {
   document.getElementById('pf-cuisine-list').innerHTML = (chef.cuisine||[]).map(c =>
     `<div style="padding:6px 0;border-bottom:1px solid #E8E2D6;font-size:13px;font-weight:500">${c}</div>`).join('');
 
-  const dishes = chef.dishes || [];
-  if (dishes.length) {
-    document.getElementById('pf-dishes-section').style.display = '';
-    const dishShots = []; const dishShotIdx = {};
-    dishes.forEach((d, i) => { if (d.img) { dishShotIdx[i] = dishShots.length; dishShots.push({ src: d.img, cap: d.name }); } });
-    window.__pfDishShots = dishShots;
-    document.getElementById('pf-dishes').innerHTML = dishes.map((d, i) => `
-      <div class="dish-feature${i % 2 ? ' dish-feature-rev' : ''}">
-        <div class="dish-feature-media">
-          ${d.img ? `<img src="${d.img}" alt="${d.name}" class="zoomable" onclick="openDishLightbox(${dishShotIdx[i]})">` : ''}
-        </div>
-        <div class="dish-feature-text">
-          <span class="dish-num">0${i+1}</span>
-          <p class="section-eyebrow" style="margin-bottom:6px">${d.category||''}</p>
-          <h3 class="dish-feature-title">${d.name}</h3>
-          <p class="dish-feature-desc">${d.desc||''}</p>
-          ${d.chefNote ? `<blockquote class="dish-quote">${d.chefNote}</blockquote>` : ''}
-        </div>
-      </div>`).join('');
-  } else {
-    document.getElementById('pf-dishes-section').style.display = 'none';
-  }
-
-  const gallery = chef.gallery_urls || [];
-  if (gallery.length) {
-    document.getElementById('pf-gallery-section').style.display = '';
-    window.__pfGallery = gallery.slice();
-    const mosaicCls = ['gm-a','gm-c','gm-c','gm-b','gm-c'];
-    document.getElementById('pf-gallery').innerHTML = gallery.map((g, i) =>
-      `<img src="${g}" alt="" class="zoomable ${mosaicCls[i % mosaicCls.length]}" onclick="openGalleryLightbox(${i})">`).join('');
-  } else {
-    document.getElementById('pf-gallery-section').style.display = 'none';
-  }
-
+  const presentation = ChefPortfolio.settings(chef.presentation || chef.theme?.presentation);
+  const shots = ChefPortfolio.items(chef);
+  const page = document.getElementById('page-portfolio');
+  page.classList.toggle('cp-motion-on', presentation.motion);
+  page.classList.toggle('cp-motion-off', !presentation.motion);
+  document.getElementById('pf-dishes-section').style.display = 'none';
+  document.getElementById('pf-gallery-section').style.display = shots.length ? '' : 'none';
+  document.querySelector('#pf-gallery-section .pf-section-title').textContent = 'From My Kitchen';
   showPage('portfolio');
+  ChefPortfolio.render(document.getElementById('pf-gallery'), shots, presentation, i => {
+    const photos = shots.filter(s => s.src);
+    const index = photos.indexOf(shots[i]);
+    if (index >= 0) openLightbox(photos.map(s => ({ src: s.src, cap: s.name || 'From the kitchen' })), index);
+  });
 }
+
 
 /* ═══════════════════════════════════════════════
    UPLOAD FORM — SUBMIT TO SUPABASE
@@ -2107,7 +2279,7 @@ async function submitProfile() {
   try {
     const photoFile = document.getElementById('u-photo-file').files[0];
     const heroFile  = document.getElementById('u-hero-file').files[0];
-    const gFiles    = [0,1,2,3].map(i => document.getElementById('u-g'+i).files[0]).filter(Boolean);
+    const gFiles    = [0,1,2,3,4,5,6,7].map(i => document.getElementById('u-g'+i).files[0]).filter(Boolean);
     const d0File    = document.getElementById('d0-file').files[0];
     const d1File    = document.getElementById('d1-file').files[0];
 
@@ -2358,7 +2530,7 @@ function setEditImg(prevId, phId, url) {
 }
 
 function resetEditImageInputs() {
-  ['edit-photo-file','edit-hero-file','edit-g0','edit-g1','edit-g2','edit-g3','edit-d0-file','edit-d1-file']
+  ['edit-photo-file','edit-hero-file','edit-g0','edit-g1','edit-g2','edit-g3','edit-g4','edit-g5','edit-g6','edit-g7','edit-d0-file','edit-d1-file','edit-d2-file','edit-d3-file','edit-d4-file','edit-d5-file','edit-d6-file','edit-d7-file']
     .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
 }
 
@@ -2373,6 +2545,11 @@ async function openEdit(id, mode, preFetched) {
     }
   }
   if (!c) return;
+
+  if (currentEditMode === 'admin' && !Object.hasOwn(c, 'theme')) {
+    try { const rows = await dbSelectAuth(`id=eq.${id}&limit=1`); if (rows[0]) c = rows[0]; }
+    catch (e) { alert('Could not load the current profile settings. Please try again.'); return; }
+  }
 
   // normalise JSON-string fields regardless of source
   const cuisine     = tryParse(c.cuisine, []);
@@ -2412,12 +2589,17 @@ async function openEdit(id, mode, preFetched) {
   editExisting.hero    = c.hero_url  || '';
   editExisting.gallery = Array.isArray(gallery) ? gallery.slice() : [];
   editExisting.dishImg = [];
+  editExisting.dishes = Array.isArray(dishes) ? dishes.slice() : [];
+  editExisting.theme = c.theme && typeof c.theme === 'object' ? c.theme : {};
+  editExisting.originalGallery = editExisting.gallery.slice();
   setEditImg('edit-photo-prev','edit-photo-ph', editExisting.photo);
   setEditImg('edit-hero-prev','edit-hero-ph',   editExisting.hero);
-  [0,1,2,3].forEach(i => setEditImg('edit-g'+i+'-prev','edit-g'+i+'-ph', editExisting.gallery[i] || ''));
+  [0,1,2,3,4,5,6,7].forEach(i => setEditImg('edit-g'+i+'-prev','edit-g'+i+'-ph', editExisting.gallery[i] || ''));
 
-  // dishes (2 fixed slots)
-  [0,1].forEach(i => {
+  mountEditPresentation(c);
+
+  // Signature-dish editing slots
+  [0,1,2,3,4,5,6,7].forEach(i => {
     const d = dishes[i] || {};
     editExisting.dishImg[i] = d.img || '';
     document.getElementById('edit-d'+i+'-name').value = d.name || '';
@@ -2437,6 +2619,42 @@ async function openEdit(id, mode, preFetched) {
   updateAgentVisibility();
 }
 
+let editPresentation;
+function mountEditPresentation(chef) {
+  const config = ChefPortfolio.settings(chef.presentation || chef.theme?.presentation);
+  for (let i = 0; i < 8; i++) {
+    const input = document.getElementById('edit-g' + i);
+    let caption = document.getElementById('edit-g' + i + '-caption');
+    if (!caption) {
+      caption = document.createElement('input'); caption.type = 'text'; caption.id = 'edit-g' + i + '-caption';
+      caption.className = 'cp-gallery-caption'; caption.placeholder = 'Dish name or photo caption';
+      caption.setAttribute('aria-label', 'Caption for photo ' + (i + 1)); input.after(caption);
+      const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = 'Remove photo';
+      remove.className = 'btn'; remove.style.fontSize = '14px';
+      remove.addEventListener('click', () => { input.value = ''; editExisting.gallery[i] = ''; caption.value = ''; setEditImg('edit-g'+i+'-prev','edit-g'+i+'-ph',''); });
+      caption.after(remove);
+    }
+    const src = editExisting.gallery[i];
+    const saved = config.captions.find(c => c.src === src);
+    caption.value = saved ? saved.caption : (editExisting.dishes.find(d => d.img === src)?.name || '');
+  }
+  editPresentation = ChefPortfolio.mount(document.getElementById('edit-presentation'), {
+    value: config,
+    getChef: () => {
+      const gallery = [], captions = [];
+      for (let i = 0; i < 8; i++) {
+        const image = document.getElementById('edit-g'+i+'-prev');
+        if (image.style.display !== 'none' && image.getAttribute('src')) {
+          gallery.push(image.src); captions.push({ src: image.src, caption: document.getElementById('edit-g'+i+'-caption').value.trim() });
+        }
+      }
+      return { name: document.getElementById('edit-name').value, hero_url: document.getElementById('edit-hero-prev').getAttribute('src') || '',
+        gallery_urls: gallery, dishes: editExisting.dishes.filter(d => !editExisting.originalGallery.includes(d.img)),
+        theme: { presentation: { ...editPresentation.get(), captions } } };
+    }
+  });
+}
+
 async function saveEdit() {
   const id = document.getElementById('edit-id').value;
   const name  = document.getElementById('edit-name').value.trim();
@@ -2451,17 +2669,18 @@ async function saveEdit() {
     const photoUrl  = photoFile ? (await uploadImage(photoFile, 'profiles')) : editExisting.photo;
     const heroUrl   = heroFile  ? (await uploadImage(heroFile,  'heroes'))   : editExisting.hero;
 
-    const galleryUrls = [];
-    for (let i = 0; i < 4; i++) {
+    const galleryUrls = [], resolvedGallery = [];
+    for (let i = 0; i < 8; i++) {
       const f = document.getElementById('edit-g'+i).files[0];
       const url = f ? (await uploadImage(f, 'gallery')) : (editExisting.gallery[i] || '');
+      resolvedGallery[i] = url;
       if (url) galleryUrls.push(url);
     }
 
     const dishes = [];
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < 8; i++) {
       const dn = document.getElementById('edit-d'+i+'-name').value.trim();
-      if (!dn) continue;
+      if (!dn && !editExisting.dishImg[i] && !document.getElementById('edit-d'+i+'-file').files[0] && !document.getElementById('edit-d'+i+'-desc').value.trim() && !document.getElementById('edit-d'+i+'-note').value.trim()) continue;
       const f = document.getElementById('edit-d'+i+'-file').files[0];
       const img = f ? (await uploadImage(f, 'dishes')) : (editExisting.dishImg[i] || '');
       dishes.push({
@@ -2472,6 +2691,18 @@ async function saveEdit() {
         chefNote: document.getElementById('edit-d'+i+'-note').value.trim()
       });
     }
+
+    if (currentEditMode === 'chef') {
+      dishes.splice(0, dishes.length, ...editExisting.dishes.map(d => {
+        const index = editExisting.originalGallery.indexOf(d.img);
+        if (index < 0 || index >= 8) return d;
+        const src = resolvedGallery[index];
+        return { ...d, img: src || '', name: document.getElementById('edit-g' + index + '-caption').value.trim() || d.name };
+      }));
+    } else {
+      dishes.push(...editExisting.dishes.slice(8));
+    }
+    galleryUrls.push(...editExisting.gallery.slice(8));
 
     const cuisine     = [...document.querySelectorAll('#edit-cuisine-selector .cuisine-pill.selected')].map(e => e.dataset.c);
     const work_type   = [...document.querySelectorAll('#edit-work-selector .cuisine-pill.selected')].map(e => e.dataset.w);
@@ -2496,6 +2727,7 @@ async function saveEdit() {
       hero_url:       heroUrl  || '',
       gallery_urls:   JSON.stringify(galleryUrls),
       dishes:         JSON.stringify(dishes),
+      theme: { ...editExisting.theme, presentation: { ...editPresentation.get(), captions: resolvedGallery.map((src, i) => ({ src, caption: document.getElementById('edit-g' + i + '-caption').value.trim() })).filter(c => c.src) } },
       graduate:       document.getElementById('edit-graduate').checked
     };
 
@@ -3938,3 +4170,4 @@ loadPresentation();
 </footer>
 </body>
 </html>
+
