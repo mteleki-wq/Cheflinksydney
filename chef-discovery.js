@@ -6,7 +6,7 @@
   const link=id=>'#chef='+encodeURIComponent(id);
   let saved=new Set(),persisted=true,requestId=null,requestBody=null,sending=false;
   try{const ids=JSON.parse(localStorage.getItem('cheflink-shortlist-v1')||'[]');if(Array.isArray(ids))saved=new Set(ids.filter(validId).map(String));}catch{persisted=false;}
-  function experience(c){return Number(c.experience)>0?`${Number(c.experience)} years’ experience`:c.graduate?'New graduate':'';}
+  function experience(c){const years=Number(c.experience);return years>0?`${years} ${years===1?'year’s':'years’'} experience`:c.graduate?'New graduate':'';}
   function role(c){const t=(c.title||'').toLowerCase();return /pastry|pâtiss|baker/.test(t)?'Pastry & baking':/executive|head chef/.test(t)?'Head & executive chefs':/sous/.test(t)?'Sous chefs':/partie/.test(t)?'Chefs de partie':/commis|apprentice/.test(t)?'Commis & apprentices':/trainer|educator|teacher/.test(t)?'Trainers & educators':/cook/.test(t)?'Cooks':'Other chefs';}
   function saveButton(c){const on=saved.has(String(c.id));return `<button type="button" class="cl-save ${on?'is-saved':''}" data-chef-id="${esc(c.id)}" aria-pressed="${on}" aria-label="${on?'Remove':'Save'} ${esc(c.name)} ${on?'from':'to'} shortlist" onclick="ChefDiscovery.toggleSaved('${esc(c.id)}')">${on?'♥ Saved':'♡ Save'}</button>`;}
   function card(c){
