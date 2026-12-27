@@ -3,7 +3,7 @@
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const list=v=>Array.isArray(v)?v:[];
   const validId=id=>/^(?:\d{1,15}|d\d+)$/.test(String(id));
-  const link=id=>'#chef='+encodeURIComponent(id);
+  const link=id=>window.ChefSEO?.profilePath(id)||'/#chef='+encodeURIComponent(id);
   let saved=new Set(),persisted=true,requestId=null,requestBody=null,sending=false;
   try{const ids=JSON.parse(localStorage.getItem('cheflink-shortlist-v1')||'[]');if(Array.isArray(ids))saved=new Set(ids.filter(validId).map(String));}catch{persisted=false;}
   function experience(c){const years=Number(c.experience);return years>0?`${years} ${years===1?'year’s':'years’'} experience`:c.graduate?'New graduate':'';}
@@ -46,7 +46,7 @@
   function toggleSaved(id){if(!validId(id))return;id=String(id);saved.has(id)?saved.delete(id):saved.add(id);try{localStorage.setItem('cheflink-shortlist-v1',JSON.stringify([...saved]));persisted=true;}catch{persisted=false;}syncSaved();if(window.__savedOnly)renderDirectory();}
   async function share(){
     if(!validId(currentPortfolioId))return;
-    const url=location.origin+location.pathname+link(currentPortfolioId);
+    const url=new URL(link(currentPortfolioId),location.origin).href;
     const name=document.getElementById('pf-name').textContent;
     const out=document.getElementById('pf-share-status');out.textContent='';
     try{

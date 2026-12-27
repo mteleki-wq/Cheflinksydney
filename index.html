@@ -3,13 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/">
+<meta name="description" content="Discover Sydney chef portfolios, experience and signature dishes. Restaurants can explore profiles and contact chefs directly. Chefs can showcase their work.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://cheflinksydney.com/">
+<meta property="og:site_name" content="ChefLink Sydney">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Find Chefs in Sydney | ChefLink Sydney">
+<meta property="og:description" content="Explore Sydney chef portfolios and connect directly. Showcase your culinary career with ChefLink Sydney.">
+<meta property="og:url" content="https://cheflinksydney.com/">
+<meta property="og:image" content="https://cheflinksydney.com/webescapade-restaurant-example.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="chef-seo-routes.js?v=20261227a"></script>
+<script src="chef-seo.js?v=20261227a"></script>
 <script src="chef-discovery.js?v=20261226b"></script>
 <script src="chef-welcome.js?v=20261226a"></script>
 <script src="chef-guide.js?v=20261226b"></script>
 <script src="chef-growth.js?v=20261226a"></script>
 <script defer src="cheflink-referrals.js?v=20261226a"></script>
 <link rel="stylesheet" href="chef-growth.css?v=20261226a">
-<title>ChefLink Sydney — Professional Chef Portfolio &amp; Venue Connection Platform</title>
+<title>Find Chefs in Sydney | Chef Portfolios | ChefLink Sydney</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxQzFDMUMiLz4KICA8dGV4dCB4PSI3IiB5PSI0NyIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjM4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjQzlBODRDIiBsZXR0ZXItc3BhY2luZz0iLTIiPkNMPC90ZXh0PgogIDxyZWN0IHg9IjciIHk9IjUxIiB3aWR0aD0iNTAiIGhlaWdodD0iMi41IiByeD0iMS4yIiBmaWxsPSIjQzlBODRDIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+">
 <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjQgNjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxQzFDMUMiLz4KICA8dGV4dCB4PSI3IiB5PSI0NyIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsIHNlcmlmIiBmb250LXNpemU9IjM4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjQzlBODRDIiBsZXR0ZXItc3BhY2luZz0iLTIiPkNMPC90ZXh0PgogIDxyZWN0IHg9IjciIHk9IjUxIiB3aWR0aD0iNTAiIGhlaWdodD0iMi41IiByeD0iMS4yIiBmaWxsPSIjQzlBODRDIiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,6 +32,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body,html{font-family:'Jost',sans-serif;background:#FAF8F3;color:#1C1C1C;line-height:1.6;scroll-behavior:smooth}
 h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.2}
+.nav-link,.btn-nav,.mobile-menu-link{text-decoration:none}
 button{cursor:pointer;font-family:'Jost',sans-serif}
 input,textarea,select{font-family:'Jost',sans-serif}
 img{object-fit:cover}
@@ -277,9 +292,9 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
     <span class="nav-logo-sub">Sydney</span>
   </div>
   <div class="nav-desktop">
-    <button class="nav-link active" id="nl-home" onclick="showPage('home')">Home</button>
-    <button class="nav-link" id="nl-directory" onclick="showPage('directory')">Find Chefs</button>
-    <button class="nav-link" id="nl-upload" onclick="window.location.href='chef-signup.html'">Create Chef Profile</button>
+    <a href="/" class="nav-link active" id="nl-home" onclick="showPage('home');return false;">Home</a>
+    <a href="/find-chefs/" class="nav-link" id="nl-directory" onclick="showPage('directory');return false;">Find Chefs</a>
+    <a href="/chef-signup.html" class="nav-link" id="nl-upload" onclick="window.location.href='chef-signup.html';return false;">Create Chef Profile</a>
     <button class="btn-nav" onclick="showPage('directory')">View Chef Profiles</button>
   </div>
   <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
@@ -289,9 +304,9 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobile-menu">
-  <button class="mobile-menu-link active" id="ml-home" onclick="showPage('home');closeMenu()">Home</button>
-  <button class="mobile-menu-link" id="ml-directory" onclick="showPage('directory');closeMenu()">Find Chefs</button>
-  <button class="mobile-menu-link" id="ml-upload" onclick="window.location.href='chef-signup.html'">Create Chef Profile</button>
+  <a href="/" class="mobile-menu-link active" id="ml-home" onclick="showPage('home');closeMenu();return false;">Home</a>
+  <a href="/find-chefs/" class="mobile-menu-link" id="ml-directory" onclick="showPage('directory');closeMenu();return false;">Find Chefs</a>
+  <a href="/chef-signup.html" class="mobile-menu-link" id="ml-upload" onclick="window.location.href='chef-signup.html';return false;">Create Chef Profile</a>
   <button class="mobile-menu-hire" onclick="showPage('directory');closeMenu()">View Chef Profiles</button>
 </div>
 
@@ -383,7 +398,16 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
       <button class="btn btn-outline" onclick="showPage('directory')">View All Chefs</button>
     </div>
   </div>
-  <div class="how">
+  <section class="section" id="sydney-chef-discovery" aria-labelledby="sydney-chef-heading">
+  <p class="section-eyebrow">For Sydney hospitality</p>
+  <h2 class="section-title" id="sydney-chef-heading">Find chefs for Sydney restaurants and cafés</h2>
+  <p style="margin-top:14px;max-width:850px;color:#6B6560">Explore professional chef portfolios, culinary experience and signature dishes across Sydney. Use cuisine, location and work preferences to narrow your search, then speak directly with the chef about availability, rates and arrangements.</p>
+  <p style="margin-top:14px"><a href="/find-chefs/" onclick="showPage('directory');return false;" style="color:#897039;text-decoration:underline">Browse Sydney chef portfolios</a> · <a href="/chef-signup.html" style="color:#897039;text-decoration:underline">Create your chef profile</a></p>
+  <details style="margin-top:20px"><summary>Do restaurants need an account to find a chef?</summary><p style="margin-top:8px;color:#6B6560">You can browse public profiles and save a shortlist in your browser without a restaurant account. Enquiries go directly to your selected chef. Availability and work arrangements must be confirmed with the chef.</p></details>
+  <details style="margin-top:14px"><summary>How do chefs appear in the directory?</summary><p style="margin-top:8px;color:#6B6560">Create a profile with your background, cooking and photos. You can preview your portfolio before submitting it. Profiles appear publicly after approval.</p></details>
+</section>
+
+<div class="how">
     <div style="text-align:center;margin-bottom:32px">
       <p class="section-eyebrow">Simple Process</p>
       <h2 class="section-title" style="color:#fff">How ChefLink Works</h2>
@@ -1972,7 +1996,7 @@ const PAGES = ['home','directory','portfolio','upload','inquiry','terms','admin'
 function showPage(p, options = {}) {
   if (p === 'inquiry' && !options.prepared) return ChefDiscovery.openInquiry();
   const routes = {home:'',directory:'#find-chefs',terms:'#terms',admin:'#admin-cheflink',upload:'#create-profile',inquiry:'#enquiry'};
-  if (p !== 'portfolio' && Object.hasOwn(routes,p)) history.replaceState(null,'',location.pathname+location.search+routes[p]);
+  if (p !== 'portfolio' && Object.hasOwn(routes,p)) history.replaceState(null,'',window.ChefSEO?.page(p) || ('/'+routes[p]));
   if (p !== 'portfolio') ChefPortfolio.stop(document.getElementById('pf-gallery'));
   if (p !== 'portfolio') ChefPortfolio.stopIntro(document.querySelector('#page-portfolio .cp-cover'));
   PAGES.forEach(id => {
@@ -2026,6 +2050,12 @@ function closeMenu() {
   document.getElementById('mobile-menu').classList.remove('open');
 }
 function checkSecretURL() {
+  const seoRoute = window.ChefSEO?.pathRoute();
+  if (seoRoute?.page === 'portfolio') {
+    if (document.getElementById('page-portfolio').style.display !== 'block' || String(currentPortfolioId)!==seoRoute.id) openPortfolio(seoRoute.id);
+    return;
+  }
+  if (seoRoute?.page === 'directory') { showPage('directory'); return; }
   if (window.location.hash === '#guide-styles') { guideNavigate({key:'styles'}); return; }
   if (window.location.hash === '#guide-pricing') { guideNavigate({key:'pricing'}); return; }
   const profile = window.location.hash.match(/^#chef=(\d{1,15}|d\d+)$/);
@@ -2037,6 +2067,7 @@ function checkSecretURL() {
   if (window.location.hash === '#enquiry') showPage('inquiry');
 }
 window.addEventListener('hashchange', checkSecretURL);
+window.addEventListener('popstate', checkSecretURL);
 document.addEventListener('DOMContentLoaded', checkSecretURL);
 window.addEventListener('load', checkSecretURL);
 
@@ -2308,7 +2339,7 @@ async function openPortfolio(id) {
   document.getElementById('pf-gallery-section').style.display = shots.length ? '' : 'none';
   document.querySelector('#pf-gallery-section .pf-section-title').textContent = 'From My Kitchen';
   showPage('portfolio');
-  history.replaceState(null,'',location.pathname+location.search+'#chef='+encodeURIComponent(chef.id));
+  history.replaceState(null,'',window.ChefSEO?.profile(chef) || ('/#chef='+encodeURIComponent(chef.id)));
   ChefDiscovery.portfolio(chef);
   ChefPortfolio.intro(document.querySelector('#page-portfolio .cp-cover'), presentation);
   ChefPortfolio.render(document.getElementById('pf-gallery'), shots, presentation, i => {
@@ -4232,7 +4263,7 @@ loadPresentation();
 <footer>
   <div style="font-family:'Playfair Display',serif;font-size:18px;color:#C9A84C;margin-bottom:6px">ChefLink Sydney</div>
   <p ondblclick="showPage('admin')" style="color:rgba(255,255,255,.3);font-size:12px;cursor:default;margin-bottom:10px">© 2025 ChefLink Sydney · Professional Chef Portfolio &amp; Venue Connection Platform · All Rights Reserved</p>
-  <p style="margin-bottom:12px"><a href="#" onclick="showPage('terms');return false;" style="color:rgba(201,168,76,.85);font-size:11px;letter-spacing:1px;text-decoration:underline;cursor:pointer">Terms &amp; Conditions</a></p>
+  <p style="margin-bottom:12px"><a href="/#terms" onclick="showPage('terms');return false;" style="color:rgba(201,168,76,.85);font-size:11px;letter-spacing:1px;text-decoration:underline;cursor:pointer">Terms &amp; Conditions</a></p>
   <p style="color:rgba(255,255,255,.2);font-size:10px;max-width:700px;margin:0 auto;line-height:1.7">ChefLink Sydney is an independent chef profile and networking platform. We do not employ chefs, supply staff, manage bookings, process wages, supervise work, or act as a recruitment or labour-hire agency. Restaurants and chefs communicate directly and are responsible for their own checks, agreements, rates, insurance, compliance and work arrangements.</p>
 </footer>
 </body>
