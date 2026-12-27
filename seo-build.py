@@ -224,7 +224,7 @@ def build(output, rows=None):
     metadata(directory,'Find Sydney Chefs for Restaurants & Cafés | ChefLink Sydney',
       'Browse Sydney chef profiles by cuisine, location, experience and work preferences. Explore portfolios, save a shortlist and enquire directly with a chef.','/find-chefs/',schema,home_image)
     (output/'find-chefs').mkdir();(output/'find-chefs/index.html').write_text(str(directory))
-    urls=['/','/find-chefs/','/chef-signup.html']
+    urls=['/','/find-chefs/','/chef-signup.html','/founding-chefs.html']
     for c in chefs:
         doc=copy.deepcopy(soup);active(doc,'portfolio');fill_profile(doc,c)
         title=c['name']+' — '+(c.get('title') or 'Chef')+' in Sydney | ChefLink'

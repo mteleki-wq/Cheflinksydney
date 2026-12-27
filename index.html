@@ -282,6 +282,8 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
 <link rel="stylesheet" href="chef-discovery.css?v=20261226b">
 <link rel="stylesheet" href="chef-welcome.css?v=20261226a">
 <link rel="stylesheet" href="chef-guide.css?v=20261226a">
+<link rel="stylesheet" href="founding-chefs.css?v=20261227a">
+<script defer src="chef-founding-admin.js?v=20261227a"></script>
 </head>
 <body>
 
@@ -367,6 +369,8 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
       </article>
     </div>
   </section>
+
+  <section class="fc-invite" aria-labelledby="fc-home-heading"><div><p class="fc-kicker">For Sydney chefs · Founding invitation</p><h2 id="fc-home-heading">Be part of our first 20 founding chefs.</h2><p>A portfolio you can share, personal setup help and 12 months of free profile access when accepted.</p></div><a class="fc-button" href="/founding-chefs.html">Explore the invitation ↗</a></section>
 
   <!-- CUISINE FILTERS -->
   <div class="filters-strip">
@@ -948,6 +952,7 @@ footer{background:#1C1C1C;padding:36px 24px;text-align:center}
             <button class="dash-fbtn" data-f="expired" onclick="setDashFilter('expired')">Expired · unpaid</button>
             <button class="dash-fbtn" data-f="paid" onclick="setDashFilter('paid')">Paid</button>
           </div>
+          <aside class="fc-admin-note"><strong>Founding chef pilot · 20 places</strong><br>Review applications at marc@webescapade.com. Check your private founding register before granting a place. The button below extends free access for at least 12 months from today, without marking a payment or approving a profile. Confirm the exact expiry date with the chef. <a href="/founding-chefs.html" target="_blank" rel="noopener">View the invitation ↗</a></aside><p class="fc-admin-status" id="fc-admin-status" role="status"></p>
           <div id="dash-body"></div>
         </div>
         <div id="admin-chefs">
@@ -4163,6 +4168,7 @@ function renderDashboard() {
         ${c.paid
           ? `<button onclick="markPaid('${c.id}',false)" class="btn btn-outline" style="font-size:10px;padding:4px 9px">Mark unpaid</button>`
           : `<button onclick="markPaid('${c.id}',true)" class="btn btn-outline" style="font-size:10px;padding:4px 9px">Mark paid</button>`}
+        ${!c.paid ? `<button type="button" class="fc-admin-button" onclick="ChefFoundingAdmin.grant('${c.id}',this)">Grant 12 months free</button>` : ''}
         <button onclick="openRemind('${c.id}')" class="btn btn-dark" style="font-size:10px;padding:4px 9px">Remind</button>
       </div>
     </div>`;
